@@ -127,6 +127,27 @@ body.tv .hrow button{font-size:clamp(14px,1.6vw,28px)}
 .sec{background:var(--gold);color:#2b1512;border-radius:999px;padding:4px 14px;font-weight:700;margin:4px auto}
 .chip.turn{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 .mut b{color:var(--gold)}.card .mut b{color:var(--blue)}
+body.g #app>*{flex-shrink:0}body.g #app>.bd{flex:1 1 0;min-height:0}body.g .score{overflow-y:hidden}
+.lobby{margin:auto;width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.6vh,14px);text-align:center;padding:clamp(12px,2.6vh,24px);min-height:0}
+.lb-t{font:800 clamp(22px,4.5vh,34px) Georgia,serif;color:var(--blue)}
+.lb-c small{display:block;color:var(--mut);font-weight:600;margin-bottom:4px}.lb-c .code{font-size:clamp(26px,5.5vh,44px);padding:6px 20px}
+.lb-n b{font-size:1.5em;color:var(--blue)}
+.lb-p{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-height:36vh;overflow:hidden;width:100%}
+.av{display:flex;flex-direction:column;align-items:center;width:calc(var(--sz)*1.6);animation:bob 3s ease-in-out infinite;animation-delay:calc(var(--d)*-.6s)}
+.av.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1),bob 3s ease-in-out .5s infinite}
+.av i{width:var(--sz);height:var(--sz);border-radius:50%;background:var(--c);color:#fff;font:800 calc(var(--sz)*.45) Georgia,serif;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 -4px 0 rgba(0,0,0,.18)}
+.av span{font-size:13px;font-weight:600;margin-top:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-go{width:100%;font-size:clamp(17px,3vh,22px);padding:14px;animation:pulseg 1.8s infinite}.lb-go:disabled{animation:none}
+.lb-w{color:var(--mut);font-weight:600}.spin{display:inline-block;animation:spin 4s linear infinite;color:var(--blue)}
+@keyframes pulseg{0%,100%{box-shadow:0 0 0 0 rgba(244,197,66,.85)}50%{box-shadow:0 0 0 14px rgba(244,197,66,0)}}
+@keyframes bob{50%{transform:translateY(-5px)}}@keyframes spin{to{transform:rotate(360deg)}}
+body.tv .lobby{max-width:80vw}body.tv .lb-t{font-size:clamp(32px,5vw,90px)}body.tv .lb-c .code{font-size:clamp(40px,7vw,120px)}body.tv .av span{font-size:clamp(14px,1.6vw,30px)}body.tv .lb-m,body.tv .lb-n,body.tv .lb-i,body.tv .lb-w{font-size:clamp(16px,2vw,36px)}
+.modbox{border:4px solid var(--gold)}.modbox.m1{border-color:#5be38b}.modbox.m0{border-color:#ff6b5e}.modbox.m2{border-color:#ffb347}
+.modi{font-size:clamp(64px,18vh,140px);line-height:1.1;animation:modpop 1s cubic-bezier(.2,1.5,.4,1)}.modn{font:800 clamp(26px,6vh,48px) Georgia,serif}
+.modb{border-radius:999px;padding:4px 14px;font-weight:700;margin:4px auto;font-size:clamp(13px,2.2vh,18px)}.modb.in{animation:pop .5s}
+.modb.m1{background:#5be38b;color:#0b3d1f}.modb.m0{background:#ff8a7d;color:#4a0d08}.modb.m2{background:#ffc66b;color:#4a2c00}
+@keyframes modpop{0%{transform:scale(0) rotate(-180deg)}70%{transform:scale(1.25) rotate(10deg)}100%{transform:none}}
+body.tv .modi{font-size:clamp(100px,24vh,260px)}body.tv .modn{font-size:clamp(40px,7vw,110px)}body.tv .modb{font-size:clamp(16px,2vw,36px)}
 main{position:relative;z-index:1}
 h1::before{content:'🎄 '}h1::after{content:' 🎄'}
 body::before{content:'';position:fixed;top:0;left:0;right:0;height:9px;z-index:15;pointer-events:none;background:repeating-linear-gradient(90deg,#d9382f 0 22px,#f4c542 22px 44px,#2f9e5b 44px 66px,#fff8ee 66px 88px);animation:twinkle 1.8s ease-in-out infinite alternate}
@@ -166,7 +187,14 @@ let board=(()=>{try{const j=JSON.parse(localStorage.getItem('jp_board3'));if(Arr
 const save=()=>{try{localStorage.setItem('jp_board3',JSON.stringify(board));return true}catch(e){return false}};
 try{if(!localStorage.getItem('jp_mig3')){try{localStorage.setItem('jp_board3_alt',JSON.stringify(board))}catch(e){}board=sample3();localStorage.setItem('jp_mig3','1');save()}}catch(e){}
 let view='home',role=null,name='',code='',R=null,S=null,msg='',busy=false,prev=null,lastJ='';
-let tv=false,cdT={cid:null,t:0},fxSeen=null,bzT=null,lkSeen={},SQ=new Set(),adj=false,adjAmt='100',myStake=500,er=0,G=[],curImg=null,imgC=null,imgAnim=null,curAImg=null,aimgC=null,aimgAnim=null;const has=q=>!!(q.q.trim()||q.img);
+let tv=false,cdT={cid:null,t:0},fxSeen=null,bzT=null,lkSeen={},SQ=new Set(),MD=new Map(),adj=false,adjAmt='100',myStake=500,er=0,G=[],curImg=null,imgC=null,imgAnim=null,curAImg=null,aimgC=null,aimgAnim=null;const has=q=>!!(q.q.trim()||q.img);
+const MODS={
+x2:{i:'✨',n:'Doppelte Punkte',d:'Richtige Antwort zählt doppelt.',g:1,w:2,l:1,b:0},
+shield:{i:'🛡️',n:'Schutzschild',d:'Eine falsche Antwort kostet nichts.',g:1,w:1,l:0,b:0},
+bonus:{i:'🎁',n:'Bonus',d:'Richtig: 200 Extrapunkte obendrauf.',g:1,w:1,l:1,b:200},
+risk:{i:'🎲',n:'Alles oder nichts',d:'Richtig ×2, aber falsch kostet ×2.',g:2,w:2,l:2,b:0},
+half:{i:'🐌',n:'Halbe Punkte',d:'Richtig bringt nur die Hälfte.',g:0,w:.5,l:1,b:0},
+pain:{i:'💣',n:'Strafe',d:'Falsch kostet doppelt.',g:0,w:1,l:2,b:0}};
 const cdN=(n,el)=>el>=n*1000?'…':`<span class="cdw">${Array.from({length:n},(_,k)=>`<i style="animation-delay:${k*1000-el}ms">${n-k}</i>`).join('')}</span>`;
 try{name=localStorage.getItem('jp_name')||''}catch(e){}
 const go=v=>{view=v;msg='';render()};
@@ -234,9 +262,9 @@ function renderGame(){
  $('#app').innerHTML=h;
  $('#lv').onclick=()=>leave();
  const g=id=>$(id);
- if(g('#st'))g('#st').onclick=()=>{const ns=Object.keys(S.scores);S.turn=ns[Math.floor(Math.random()*ns.length)]||'';S.phase='board';push()};
+ if(g('#st'))g('#st').onclick=()=>{S.phase='board';push()};
  if(g('#nx'))g('#nx').onclick=()=>{loadRound(S.ri+1);push()};
- document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const c=+b.dataset.c,r=+b.dataset.r;role==='host'?pick(c,r):R.send({t:'pick',c,r})});
+ document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const c=+b.dataset.c,r=+b.dataset.r;pick(c,r)});
  if(g('#jy'))g('#jy').onclick=()=>judge(true);
  if(g('#jn2'))g('#jn2').onclick=()=>judge(false);
  if(g('#rv'))g('#rv').onclick=reveal;
@@ -245,7 +273,6 @@ function renderGame(){
  if(g('#adx'))g('#adx').onclick=()=>{adj=false;render()};
  if(g('#aa'))g('#aa').oninput=()=>{adjAmt=g('#aa').value};
  document.querySelectorAll('[data-adj]').forEach(b=>b.onclick=()=>{const v=b.dataset.adj,i=v.lastIndexOf('|');adjust(v.slice(0,i),+v.slice(i+1))});
- document.querySelectorAll('[data-turn]').forEach(b=>b.onclick=()=>{S.turn=b.dataset.turn;push()});
  document.querySelectorAll('[data-gv]').forEach(b=>b.onclick=()=>{role==='host'?give(b.dataset.gv):R.send({t:'give',cid:S.cid,to:b.dataset.gv})});
  if(g('#rl'))g('#rl').onclick=release;
  if(g('#ax'))g('#ax').onclick=()=>{S.phase='board';S.clue=null;S.sec=null;push()};
@@ -255,21 +282,26 @@ function renderGame(){
  prev=s?JSON.parse(JSON.stringify(s)):null;
 }
 function lobbyHtml(s,host,pv){
- const names=Object.keys(s.scores);
- return `<div class="card step lob" style="margin-top:14px"><h2>Wartezimmer</h2>
- <p class="mut">Moderator: <b>${esc(s.host)}</b>. Teile den Code, damit die anderen beitreten können.</p>
- <div class="score">${names.map(n=>`<span class="chip${pv&&pv.phase==='lobby'&&n in pv.scores?'':' pop'}">${esc(n)}${n===name&&!host&&role!=='tv'?' (du)':''}</span>`).join('')||'<span class="mut">Noch niemand da …</span>'}</div>
- <p class="mut">${s.rn===1?'1 Runde':s.rn+' Runden'}. Kategorien in Runde 1: ${s.cats.map(esc).join(', ')}</p>
- ${host?`<button class="gold" id="st" style="width:100%" ${names.length?'':'disabled'}>Spiel starten (${names.length} Spieler)</button>`:`<p class="mut">Warte auf den Moderator<span class="dots"></span></p>`}</div>`;
+ const names=Object.keys(s.scores),me=role==='tv'?null:name,pal=['#b3202e','#1e7a47','#c98a00','#1f6f8b','#7b3fa0','#c2410c'];
+ const sz=names.length>12?40:names.length>6?52:64;
+ const av=names.map(n=>{const hs=[...n].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),nw=!(pv&&pv.phase==='lobby'&&n in pv.scores);
+  return `<div class="av${nw?' pop':''}" style="--c:${pal[hs%pal.length]};--d:${hs%5}"><i>${esc([...n][0].toUpperCase())}</i><span>${esc(n)}${n===me&&!host?' (du)':''}</span></div>`}).join('');
+ return `<div class="card lobby step"><div class="lb-t">❄ Wartezimmer ❄</div>
+ <div class="lb-c"><small>Lobby-Code</small><b class="code">${esc(code.toUpperCase())}</b></div>
+ <div class="lb-m">👑 Moderator: <b>${esc(s.host)}</b></div>
+ <div class="lb-n"><b>${names.length}</b> Spieler im Raum</div>
+ <div class="lb-p" style="--sz:${sz}px">${av||'<span class="mut">Noch niemand da – teile den Code!</span>'}</div>
+ <div class="lb-i">${s.rn===1?'1 Runde':s.rn+' Runden'} · ${s.cats.length} Kategorien pro Runde</div>
+ ${host?`<button class="gold lb-go" id="st" ${names.length?'':'disabled'}>${names.length?'🎄 Spiel starten':'Warte auf Mitspieler …'}</button>`:`<div class="lb-w"><span class="spin">❄</span> Warte auf den Moderator<span class="dots"></span></div>`}</div>`;
 }
 function boardHtml(s,host,pv){
  const tvm=role==='tv',n=s.cats.length,cur=s.clue,fresh=!pv||pv.phase==='lobby'||pv.ri!==s.ri,open=s.used.flat().filter(x=>!x).length;
  let pen='',fxEl=1e9;
  if(s.fx){if(!fxSeen||fxSeen.id!==s.fx.id)fxSeen={id:s.fx.id,t:Date.now()};fxEl=Date.now()-fxSeen.t;
   if(fxEl<2500){const pl=s.fx.v>0;pen=`<div class="pen${pl?' plus':''}" style="animation-delay:${-fxEl}ms">${pl?'+':'−'}${Math.abs(s.fx.v)}<small>${esc(s.fx.w)}</small>${pl?Array.from({length:10},(_,i)=>`<i class="sp" style="--a:${i*36}deg;animation-delay:${-fxEl}ms">✦</i>`).join(''):''}</div>`}}
- const chips=Object.keys(s.scores).map(nm=>{const o=pv&&pv.scores[nm];const k=o===undefined?' pop':o!==s.scores[nm]?(s.scores[nm]<o?' drop':' bump'):'';const tn=s.phase==='board'&&nm===s.turn;return `<span class="chip${k}${tn?' turn':''}">${tn?'🎯 ':''}${esc(nm)}${nm===name&&!host&&!tvm?' (du)':''}: <b>${s.scores[nm]}</b></span>`}).join('');
+ const chips=Object.keys(s.scores).map(nm=>{const o=pv&&pv.scores[nm];const k=o===undefined?' pop':o!==s.scores[nm]?(s.scores[nm]<o?' drop':' bump'):'';return `<span class="chip${k}">${esc(nm)}${nm===name&&!host&&!tvm?' (du)':''}: <b>${s.scores[nm]}</b></span>`}).join('');
  let h=pen+`<h2 class="rb${fresh?' in':''}">Runde ${s.ri+1} von ${s.rn}${s.mult>1?` (Punkte ×${s.mult})`:''}</h2><div class="score">${chips}${host?'<button class="alt chip adbtn">± Punkte</button>':''}</div>`;
- const can=s.phase==='board'&&(host||(!tvm&&s.turn===name));
+ const can=s.phase==='board'&&host;
  h+=`<div class="grid bd" style="grid-template-columns:repeat(${n},1fr);grid-template-rows:auto repeat(5,minmax(0,1fr))">`+s.cats.map((c,i)=>`<div class="cat${fresh?' in':''}" style="--d:${i}">${esc(c)}</div>`).join('');
  for(let r=0;r<5;r++)for(let c=0;c<n;c++){
   const used=s.used[c][r],burn=used&&pv&&pv.ri===s.ri&&pv.used[c]&&pv.used[c][r]===0;
@@ -278,7 +310,7 @@ function boardHtml(s,host,pv){
  h+=`</div>`;
  if(open){
   let t=open===1?'Noch 1 Frage offen':`Noch ${open} Fragen offen`;
-  if(s.phase==='board'&&s.turn)t+=(!host&&!tvm&&s.turn===name)?' – <b>Du bist dran!</b> Wähle ein Feld.':` – ${esc(s.turn)} wählt ein Feld.`;
+  if(s.phase==='board'&&host)t+=' – Wähle ein Feld, lies die Frage vor und beurteile die Antworten.';
   h+=`<p class="mut">${t}</p>`;
  }else if(s.phase==='board'){
   if(s.ri<s.rn-1)h+=`<div class="card win">Runde ${s.ri+1} geschafft!<br>${host?`<button class="gold" id="nx" style="margin-top:10px">Weiter zu Runde ${s.ri+2}</button>`:`<span class="mut">Warte auf den Moderator<span class="dots"></span></span>`}</div>`;
@@ -294,7 +326,7 @@ function boardHtml(s,host,pv){
   const shake=!isNew&&s.fx&&s.fx.v<0&&fxEl<600;
   if(cdT.cid!==s.rl)cdT={cid:s.rl,t:Date.now()};
   const cel=Math.min(3000,Date.now()-cdT.t),cdh=cdN(3,cel);
-  h+=`<div class="ov${isNew?' in':''}"><div class="box${shake?' shake':''}"><div>${esc(s.cats[cur.c])} für ${cur.v}</div>${s.sec?`<div class="sec">🤫 Geheime Frage: ${esc(s.sec.to)} spielt um ${s.sec.stake}</div>`:''}${tvm&&s.ans!=null?'':`<div class="q">${esc(cur.q)}</div>`}`;
+  h+=`<div class="ov${isNew?' in':''}"><div class="box${shake?' shake':''}"><div>${esc(s.cats[cur.c])} für ${cur.v}</div>${s.mod&&MODS[s.mod]?`<div class="modb m${MODS[s.mod].g}${isNew?' in':''}">${MODS[s.mod].i} ${MODS[s.mod].n}: ${MODS[s.mod].d}</div>`:''}${s.sec?`<div class="sec">🤫 Geheime Frage: ${esc(s.sec.to)} spielt um ${s.sec.stake}</div>`:''}${tvm&&s.ans!=null?'':`<div class="q">${esc(cur.q)}</div>`}`;
   if(cur.img&&!(s.ans!=null&&(cur.aimg||tvm))){
    const im=host?curImg:(imgC&&imgC.cid===s.cid?imgC.d:null);
    if(im){const an=imgAnim!==s.cid;imgAnim=s.cid;h+=`<img class="qimg${an?' in':''}" src="${esc(im)}" alt="">`}
@@ -313,24 +345,28 @@ function boardHtml(s,host,pv){
   if(host){
    const ca=(((G[s.ri]||[])[cur.c]||{}).clues||[])[cur.r];
    h+=`<div class="hostans">Nur für dich: ${esc(ca?ca.a:'')}</div>`;
-   const sj=s.sec?`<button class="ok" id="jy">Richtig (+${s.sec.stake})</button><button class="bad" id="jn2">Falsch (−${s.sec.stake})</button>`:`<button class="ok" id="jy" ${who?'':'disabled'}>Richtig</button><button class="bad" id="jn2" ${who?'':'disabled'}>Falsch</button>`;
+   const mm=MODS[s.mod],sj=s.sec?`<button class="ok" id="jy">Richtig (+${s.sec.stake})</button><button class="bad" id="jn2">Falsch (−${s.sec.stake})</button>`:`<button class="ok" id="jy" ${who?'':'disabled'}>Richtig${mm?` (+${Math.round(cur.v*mm.w)+mm.b})`:''}</button><button class="bad" id="jn2" ${who?'':'disabled'}>Falsch${mm?` (−${Math.round(cur.v*mm.l)})`:''}</button>`;
    h+=`<div class="hrow">${sj}${!s.sec&&!s.bz&&!s.cd?`<button class="gold" id="rl">Buzzer freigeben</button>`:''}<button class="gold" id="rv" ${s.ans!=null?'disabled':''}>Antwort zeigen</button><button class="alt adbtn" style="color:#fff">± Punkte</button><button class="alt" id="sk" style="color:#fff">Beenden</button></div>`;
   }else if(!tvm){
    if(s.sec)h+=`<p>${s.sec.to===name?'Nur du darfst diese Frage beantworten!':`Nur ${esc(s.sec.to)} darf antworten.`}</p>`;
    else{
-    const mine=s.tried.includes(name),queued=s.queue.includes(name),lid=(s.lk||{})[name],locked=!!lid,off=mine||queued||s.ans!=null||locked||(!s.bz&&!s.cd);let lel=0;
+    const mine=s.tried.includes(name),queued=s.queue.includes(name),lid=(s.lk||{})[name],locked=!!lid,blocked=!!who&&who!==name,off=mine||queued||s.ans!=null||locked||blocked||(!s.bz&&!s.cd);let lel=0;
     if(lid){if(lkSeen.k!==lid)lkSeen={k:lid,t:Date.now()};lel=Math.min(5000,Date.now()-lkSeen.t)}
-    h+=`<button class="buzz${!s.bz&&s.cd&&!off?' wait':''}" id="bz" ${off?'disabled':''}>${mine?'Gesperrt':queued?'Gebuzzert ✓':s.ans!=null?'Vorbei':locked?`Zu früh! ${cdN(5,lel)}`:s.bz?'BUZZ!':s.cd?cdh:'Warte …'}</button>`;
+    h+=`<button class="buzz${!s.bz&&s.cd&&!off?' wait':''}" id="bz" ${off?'disabled':''}>${mine?'Gesperrt':queued?'Gebuzzert ✓':s.ans!=null?'Vorbei':blocked?'Gesperrt':locked?`Zu früh! ${cdN(5,lel)}`:s.bz?'BUZZ!':s.cd?cdh:'Warte …'}</button>`;
    }
   }
   h+=`</div></div>`;
+ }
+ if(s.phase==='mod'&&cur&&MODS[s.mod]){
+  const m=MODS[s.mod],isNew=!pv||pv.phase!=='mod'||pv.cid!==s.cid;
+  h+=`<div class="ov${isNew?' in':''}"><div class="box modbox m${m.g}"><div class="aut">⚡ MODIFIKATOR</div><div class="modi">${m.i}</div><div class="modn">${m.n}</div><p>${m.d}</p><p><b>${m.g===1?'👍 Gut':m.g===0?'👎 Schlecht':'⚠️ Riskant'}</b></p></div></div>`;
  }
  if((s.phase==='sec1'||s.phase==='sec2')&&cur&&s.sec){
   const isNew=!pv||pv.phase!==s.phase||pv.cid!==s.cid,sc=s.sec,others=Object.keys(s.scores).filter(x=>x!==sc.from);
   h+=`<div class="ov${isNew?' in':''}"><div class="box"><div class="aut">🤫 GEHEIME FRAGE</div><div>${esc(s.cats[cur.c])} für ${cur.v}</div>`;
   if(s.phase==='sec1'){
-   h+=`<p>${esc(sc.from)} muss die Frage an einen Mitspieler abgeben …</p>`;
-   if(host||(!tvm&&name===sc.from))h+=`<div class="row eq">${others.map(o=>`<button class="gold" data-gv="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+   h+=`<p>Der Moderator bestimmt, wer die Geheime Frage bekommt …</p>`;
+   if(host)h+=`<div class="row eq">${others.map(o=>`<button class="gold" data-gv="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
   }else{
    h+=`<p>${esc(sc.to)} bekommt die Frage und setzt 100–1000 Punkte …</p>`;
    if(!host&&!tvm&&name===sc.to)h+=`<div class="betw"><div class="betv" id="bv">${myStake}</div><input type="range" id="br" min="100" max="1000" step="100" value="${myStake}"><button class="gold" id="bs">Einsatz setzen</button></div>`;
@@ -346,7 +382,7 @@ function adjHtml(s){
  const ns=Object.keys(s.scores);
  return `<div class="ov mod"><div class="box"><div style="font-size:1.2em;font-weight:700">Punkte ändern</div>
  <div class="adjr"><label for="aa" style="margin:0">Betrag</label><input id="aa" type="number" min="1" step="50" inputmode="numeric" value="${esc(adjAmt)}" style="flex:1"></div>
- ${ns.map(n=>`<div class="adjr"><b>${esc(n)} (${s.scores[n]})</b><button class="bad" data-adj="${esc(n)}|-1">−</button><button class="ok" data-adj="${esc(n)}|1">+</button><button class="gold" data-turn="${esc(n)}" title="Wählt das nächste Feld">🎯</button></div>`).join('')||'<p>Noch keine Spieler.</p>'}
+ ${ns.map(n=>`<div class="adjr"><b>${esc(n)} (${s.scores[n]})</b><button class="bad" data-adj="${esc(n)}|-1">−</button><button class="ok" data-adj="${esc(n)}|1">+</button></div>`).join('')||'<p>Noch keine Spieler.</p>'}
  <button class="gold" id="adx" style="margin-top:10px;width:100%">Fertig</button></div></div>`;
 }
 let P=null,conns=[],hb=null;
@@ -365,7 +401,7 @@ function hostInit(t){
  const p=P=new Peer('jpd-'+code);
  p.on('error',e=>{if(P!==p)return;if(e.type==='unavailable-id'&&t<5){P=null;p.destroy();return hostInit(t+1)}leave('edit','Verbindungsfehler: '+e.type)});
  p.on('open',()=>{
-  S={host:name,ri:0,rn:G.length,mult:1,cats:[],used:[],phase:'lobby',clue:null,ans:null,queue:[],tried:[],scores:{},cid:0,bz:0,cd:0,rl:0,turn:'',sec:null,fx:null,lk:{}};loadRound(0);
+  S={host:name,ri:0,rn:G.length,mult:1,cats:[],used:[],phase:'lobby',clue:null,ans:null,queue:[],tried:[],scores:{},cid:0,bz:0,cd:0,rl:0,sec:null,mod:null,fx:null,lk:{}};loadRound(0);
   role='host';view='game';busy=false;msg='';prev=null;render();
   hb=setInterval(()=>push(true),3000);
  });
@@ -411,13 +447,9 @@ function onMsg(c,d){
   if(S.phase==='clue'&&curImg)try{c.send({t:'img',cid:S.cid,d:curImg})}catch(e){}
   if(S.phase==='clue'&&S.ans!=null&&curAImg)try{c.send({t:'aimg',cid:S.cid,d:curAImg})}catch(e){}
   push();
- }else if(d.t==='pick'&&c.pn&&S.phase==='board'&&c.pn===S.turn&&Number.isInteger(d.c)&&Number.isInteger(d.r)&&S.used[d.c]&&S.used[d.c][d.r]===0){
-  pick(d.c,d.r);
- }else if(d.t==='give'&&c.pn&&S.phase==='sec1'&&c.pn===S.sec.from&&d.cid===S.cid){
-  give(String(d.to));
  }else if(d.t==='stake'&&c.pn&&S.phase==='sec2'&&c.pn===S.sec.to&&d.cid===S.cid){
   setStake(d.amt);
- }else if(d.t==='buzz'&&c.pn&&S.phase==='clue'&&!S.sec&&S.ans==null&&d.cid===S.cid&&!S.queue.includes(c.pn)&&!S.tried.includes(c.pn)&&!S.lk[c.pn]){
+ }else if(d.t==='buzz'&&c.pn&&S.phase==='clue'&&!S.sec&&S.ans==null&&d.cid===S.cid&&!S.queue.some(x=>!S.tried.includes(x))&&!S.tried.includes(c.pn)&&!S.lk[c.pn]){
   if(S.bz){S.queue.push(c.pn);push()}
   else if(S.cd){const id=Date.now();S.lk[c.pn]=id;setTimeout(()=>{if(S&&S.lk&&S.lk[c.pn]===id){delete S.lk[c.pn];push()}},5000);push()}
  }
@@ -425,14 +457,15 @@ function onMsg(c,d){
 function push(quiet){const m={t:'state',s:S};conns.forEach(c=>{try{c.open&&(c.pn||c.tv)&&c.send(m)}catch(e){}});if(!quiet)render()}
 function pick(c,r){
  if(!S||S.phase!=='board'||S.used[c][r])return;
- if(SQ.has(c+'.'+r)&&Object.keys(S.scores).length>1){S.phase='sec1';S.cid=Date.now();S.clue={c,r,v:(r+1)*100*S.mult};S.sec={from:S.turn||Object.keys(S.scores)[0],to:null,stake:0};S.queue=[];S.tried=[];S.ans=null;S.fx=null;return push()}
+ if(SQ.has(c+'.'+r)&&Object.keys(S.scores).length>1){S.phase='sec1';S.cid=Date.now();S.clue={c,r,v:(r+1)*100*S.mult};S.sec={from:'',to:null,stake:0};S.queue=[];S.tried=[];S.ans=null;S.fx=null;return push()}
+ if(MD.has(c+'.'+r)){const id=MD.get(c+'.'+r),cid=S.cid=Date.now();S.phase='mod';S.mod=id;S.clue={c,r,v:(r+1)*100*S.mult};S.sec=null;S.queue=[];S.tried=[];S.ans=null;S.fx=null;push();setTimeout(()=>{if(S&&S.phase==='mod'&&S.cid===cid)startClue(c,r,0,id)},2800);return}
  startClue(c,r,0);
 }
-function give(to){if(!S||S.phase!=='sec1'||!(to in S.scores)||to===S.sec.from)return;S.sec.to=to;S.phase='sec2';push()}
+function give(to){if(!S||S.phase!=='sec1'||!(to in S.scores))return;S.sec.to=to;S.phase='sec2';push()}
 function setStake(a){if(!S||S.phase!=='sec2')return;S.sec.stake=Math.min(1000,Math.max(100,Math.round(+a/100)*100||100));startClue(S.clue.c,S.clue.r,1)}
-function startClue(c,r,sec){
+function startClue(c,r,sec,mod){
  const q=G[S.ri][c].clues[r];curImg=q.img||null;curAImg=q.aimg||null;
- S.phase='clue';S.cid=Date.now();S.clue={c,r,v:(r+1)*100*S.mult,q:q.q.slice(0,600),img:!!curImg,aimg:!!curAImg};if(!sec)S.sec=null;
+ S.phase='clue';S.cid=Date.now();S.clue={c,r,v:(r+1)*100*S.mult,q:q.q.slice(0,600),img:!!curImg,aimg:!!curAImg};if(!sec)S.sec=null;S.mod=mod||null;
  S.queue=[];S.tried=[];S.ans=null;S.fx=null;S.lk={};S.bz=0;S.cd=0;S.rl=0;clearTimeout(bzT);
  if(curImg)conns.forEach(x=>{try{(x.pn||x.tv)&&x.send({t:'img',cid:S.cid,d:curImg})}catch(e){}});
  push();
@@ -443,20 +476,19 @@ function release(){
  bzT=setTimeout(()=>{if(S&&S.phase==='clue'&&S.cid===id){S.cd=0;S.bz=1;push()}},3000);
  push();
 }
-function loadRound(i){S.ri=i;S.mult=i+1;S.cats=G[i].map(c=>(c.n.trim()||'?').slice(0,30));S.used=G[i].map(c=>c.clues.map(q=>has(q)?0:1));const L=[];S.used.forEach((col,c)=>col.forEach((u,r)=>{if(!u)L.push(c+'.'+r)}));for(let k=L.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[L[k],L[j]]=[L[j],L[k]]}SQ=new Set(L.slice(0,3))}
+function loadRound(i){S.ri=i;S.mult=i+1;S.cats=G[i].map(c=>(c.n.trim()||'?').slice(0,30));S.used=G[i].map(c=>c.clues.map(q=>has(q)?0:1));const L=[];S.used.forEach((col,c)=>col.forEach((u,r)=>{if(!u)L.push(c+'.'+r)}));for(let k=L.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[L[k],L[j]]=[L[j],L[k]]}SQ=new Set(L.slice(0,3));MD=new Map();const ids=Object.keys(MODS).sort(()=>Math.random()-.5);L.slice(3,5).forEach((k,i)=>MD.set(k,ids[i]))}
 function reveal(){const c=S.clue;S.ans=(G[S.ri][c.c].clues[c.r].a||'').slice(0,300);if(curAImg)conns.forEach(x=>{try{(x.pn||x.tv)&&x.send({t:'aimg',cid:S.cid,d:curAImg})}catch(e){}});push()}
 function judge(ok){
  if(S.sec&&S.sec.to){const w=S.sec.to,v=S.sec.stake;S.scores[w]=(S.scores[w]||0)+(ok?v:-v);setFx(w,ok?v:-v);return finish(ok?w:null)}
  const who=S.queue.find(x=>!S.tried.includes(x));if(!who)return;
- S.scores[who]=(S.scores[who]||0)+(ok?S.clue.v:-S.clue.v);
- if(ok){setFx(who,S.clue.v);return finish(who)}
- S.tried.push(who);setFx(who,-S.clue.v);push();
+ const m=MODS[S.mod]||{w:1,l:1,b:0},d=ok?Math.round(S.clue.v*m.w)+m.b:-Math.round(S.clue.v*m.l);
+ S.scores[who]=(S.scores[who]||0)+d;if(d)setFx(who,d);
+ if(ok)return finish();
+ S.tried.push(who);push();
 }
-function finish(w){
+function finish(){
  curImg=curAImg=null;clearTimeout(bzT);S.lk={};S.used[S.clue.c][S.clue.r]=1;
- const ns=Object.keys(S.scores);
- if(typeof w==='string'&&w in S.scores)S.turn=w;else if(ns.length)S.turn=ns[(ns.indexOf(S.turn)+1)%ns.length];
- S.phase='board';S.clue=null;S.sec=null;S.cd=0;S.bz=0;S.ans=null;S.queue=[];S.tried=[];push();
+ S.phase='board';S.clue=null;S.sec=null;S.mod=null;S.cd=0;S.bz=0;S.ans=null;S.queue=[];S.tried=[];push();
 }
 function leave(next,m){clearInterval(hb);clearTimeout(bzT);adj=false;const p=P;P=null;R=null;conns=[];S=null;prev=null;lastJ='';curImg=curAImg=imgC=aimgC=imgAnim=aimgAnim=null;role=null;busy=false;view=next||'home';msg=m||'';try{p&&p.destroy()}catch(e){}render()}
 render();
