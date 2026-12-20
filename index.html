@@ -10,7 +10,8 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(180deg,#0f3d2a,#175a3d) fixed;color:#fff8ee;font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+html{background-color:#0f3d2a}
+body{margin:0;background:linear-gradient(180deg,#0f3d2a,#175a3d) fixed #0f3d2a;color:#fff8ee;font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
 main{max-width:980px;margin:0 auto;padding:16px}
 h1{font:800 clamp(28px,6vw,44px) Georgia,serif;letter-spacing:.04em;text-align:center;color:var(--gold);text-shadow:0 2px 0 #7a1b1b,0 0 18px rgba(244,197,66,.45);margin:8px 0 18px;animation:zoom .7s cubic-bezier(.2,1.3,.4,1)}
 h2{font:700 24px Georgia,serif;margin:0 0 6px}
@@ -189,6 +190,20 @@ body.l .c{min-height:0;width:100%;max-width:min(92vw,560px)}
 .login .code{font-size:clamp(28px,5vh,46px)}.login .row{margin-top:4px!important}
 .login .ce{background:rgba(255,248,238,.14);color:#fff8ee;font-size:22px;padding:6px 0;border-radius:12px}.login .ce.on{border-color:var(--gold);background:rgba(255,248,238,.3)}
 .login .cd{padding:0;width:30px;height:30px;border-radius:50%}.login .cd.on{border-color:#fff}.login .ccl{color:#cfe3d4;text-align:center}
+.pen{z-index:80}
+body.ed h1{font-size:clamp(36px,min(8vw,9vh),80px);margin:0 0 12px}
+.ew{max-width:min(96vw,900px);margin:0 auto}
+.ew button{font-size:clamp(15px,2.4vh,20px);padding:12px 16px;border-radius:12px}
+.ew input{background:rgba(255,248,238,.12);border:2px solid rgba(255,248,238,.4);color:#fff8ee;border-radius:12px;font-size:clamp(15px,2.2vh,19px);padding:12px}
+.ew input:focus{outline:none;border-color:var(--gold)}.ew input::placeholder{color:rgba(255,248,238,.5)}
+.ew .card{background:rgba(255,248,238,.08);border:1px solid rgba(255,248,238,.25);color:#fff8ee;border-radius:18px;padding:clamp(12px,2vw,20px)}
+.ew .card button.alt,.ew button.alt{color:#fff8ee;border-color:rgba(255,248,238,.5)}
+.ew .ed{border-left:6px solid var(--gold)}
+.ew .ed .row input{font-weight:700;font-size:clamp(17px,2.6vh,22px)}
+.ew .r>b{color:var(--gold);font-size:18px;width:64px}.ew .ed .r>input[data-f=q]{flex:2 1 240px}
+.ew .imb{border-color:rgba(255,248,238,.5);color:#fff8ee;background:rgba(255,248,238,.1);padding:10px 14px;border-radius:12px;font-size:15px}
+.ew .imc button{padding:8px 12px}.ew .th{height:48px}
+.ew .mut{font-size:clamp(13px,2vh,17px)}
 main{position:relative;z-index:1}
 h1::before{content:'🎄 '}h1::after{content:' 🎄'}
 body::before{content:'';position:fixed;top:0;left:0;right:0;height:9px;z-index:15;pointer-events:none;background:repeating-linear-gradient(90deg,#d9382f 0 22px,#f4c542 22px 44px,#2f9e5b 44px 66px,#fff8ee 66px 88px);animation:twinkle 1.8s ease-in-out infinite alternate}
@@ -229,7 +244,7 @@ let board=(()=>{try{const j=JSON.parse(localStorage.getItem('jp_board3'));if(Arr
 const save=()=>{try{localStorage.setItem('jp_board3',JSON.stringify(board));return true}catch(e){return false}};
 try{if(!localStorage.getItem('jp_mig3')){try{localStorage.setItem('jp_board3_alt',JSON.stringify(board))}catch(e){}board=sample3();localStorage.setItem('jp_mig3','1');save()}}catch(e){}
 let view='home',role=null,name='',code='',R=null,S=null,msg='',busy=false,prev=null,lastJ='';
-let tv=false,cdT={cid:null,t:0},fxSeen=null,bzT=null,lkSeen={},SQ=new Set(),MD=new Map(),curMod=null,modSeen=null,mqSeen=null,pingT=null,adj=false,adjAmt='100',myStake=500,er=0,G=[],curImg=null,imgC=null,imgAnim=null,curAImg=null,aimgC=null,aimgAnim=null;const has=q=>!!(q.q.trim()||q.img);
+let tv=false,cdT={cid:null,t:0},fxSeen=null,bzT=null,lkSeen={},SQ=new Set(),MD=new Map(),curMod=null,modSeen=null,mqSeen=null,rvSeen=null,pingT=null,adj=false,adjAmt='100',myStake=500,er=0,G=[],curImg=null,imgC=null,imgAnim=null,curAImg=null,aimgC=null,aimgAnim=null;const has=q=>!!(q.q.trim()||q.img);
 const EMO=['🦊','🐼','🐸','🦄','🐙','🦁','🐯','🐵','🐧','🦉','🐨','🐰','🤖','👽','👻','🎅','🤶','🧝','⛄','🦌','🐲','🦖','🐢','🐶'];
 const HATS=['','🎩','👑','🎓','🧢','🤠','👒','🎀'];
 const COL=['#b3202e','#1e7a47','#c98a00','#1f6f8b','#7b3fa0','#c2410c','#d6336c','#37474f'];
@@ -251,18 +266,18 @@ function bindCc(){
  $('#rnd').onclick=()=>{me={e:rnd(EMO),c:rnd(COL),h:Math.random()<.6?rnd(HATS):''};upd()};
 }
 const MODS={
-x2:{i:'✨',n:'Doppelte Punkte',d:'Richtige Antwort zählt doppelt.',g:1,w:2,l:1,b:0},
-shield:{i:'🛡️',n:'Schutzschild',d:'Eine falsche Antwort kostet nichts.',g:1,w:1,l:0,b:0},
-bonus:{i:'🎁',n:'Bonus',d:'Richtig: 200 Extrapunkte obendrauf.',g:1,w:1,l:1,b:200},
-risk:{i:'🎲',n:'Alles oder nichts',d:'Richtig ×2, aber falsch kostet ×2.',g:2,w:2,l:2,b:0},
-half:{i:'🐌',n:'Halbe Punkte',d:'Richtig bringt nur die Hälfte.',g:0,w:.5,l:1,b:0},
-pain:{i:'💣',n:'Strafe',d:'Falsch kostet doppelt.',g:0,w:1,l:2,b:0}};
+jackpot:{i:'💰',n:'Jackpot',d:'Du bekommst den doppelten Feldwert!',g:1,f:v=>2*v},
+gift:{i:'🎁',n:'Geschenk',d:'Du bekommst den Feldwert geschenkt.',g:1,f:v=>v},
+lucky:{i:'🍀',n:'Glückspilz',d:'300 Extrapunkte nur für dich!',g:1,f:v=>300},
+tax:{i:'💸',n:'Steuer',d:'Das Finanzamt kassiert den Feldwert.',g:0,f:v=>-v},
+bomb:{i:'💣',n:'Bombe',d:'Autsch! Du verlierst den doppelten Feldwert.',g:0,f:v=>-2*v},
+dice:{i:'🎲',n:'Würfelglück',d:'Münzwurf: doppelter Feldwert – gewinnen oder verlieren!',g:2,f:v=>Math.random()<.5?2*v:-2*v}};
 const cdN=(n,el)=>el>=n*1000?'…':`<span class="cdw">${Array.from({length:n},(_,k)=>`<i style="animation-delay:${k*1000-el}ms">${n-k}</i>`).join('')}</span>`;
 try{name=localStorage.getItem('jp_name')||''}catch(e){}
 const go=v=>{view=v;msg='';render()};
 
 function render(){
- const a=$('#app');document.body.classList.toggle('g',view==='game');document.body.classList.toggle('tv',view==='game'&&role==='tv');document.body.classList.toggle('l',['home','host-name','join-code','join-name'].includes(view));a.className=['home','host-name','join-code','join-name'].includes(view)?'c':'';
+ const a=$('#app');document.body.classList.toggle('g',view==='game');document.body.classList.toggle('tv',view==='game'&&role==='tv');document.body.classList.toggle('l',['home','host-name','join-code','join-name'].includes(view));a.className=['home','host-name','join-code','join-name'].includes(view)?'c':view==='edit'?'ew':'';document.body.classList.toggle('ed',view==='edit');
  const err=`<p class="${busy?'mut':'err'}">${esc(msg)}</p>`;
  const nameField=`<label for="nm">Dein Name</label><input id="nm" maxlength="20" value="${esc(name)}" placeholder="z. B. Alex" autocomplete="nickname">`;
  const nav=(back,label)=>`<div class="row eq" style="margin-top:12px"><button class="alt" id="bk">← Zurück</button><button id="go" ${busy?'disabled':''}>${label}</button></div>`;
@@ -367,8 +382,13 @@ function boardHtml(s,host,pv){
  let pen='',fxEl=1e9;
  if(s.fx){if(!fxSeen||fxSeen.id!==s.fx.id)fxSeen={id:s.fx.id,t:Date.now()};fxEl=Date.now()-fxSeen.t;
   if(fxEl<2500){const pl=s.fx.v>0;pen=`<div class="pen${pl?' plus':''}" style="animation-delay:${-fxEl}ms">${pl?'+':'−'}${Math.abs(s.fx.v)}<small>${esc(s.fx.w)}</small>${pl?Array.from({length:10},(_,i)=>`<i class="sp" style="--a:${i*36}deg;animation-delay:${-fxEl}ms">✦</i>`).join(''):''}</div>`}}
+ let spl='';
+ if(s.rv&&MODS[s.rv.m]){if(!rvSeen||rvSeen.at!==s.rv.at)rvSeen={at:s.rv.at,t:Date.now()};const el=Date.now()-rvSeen.t;
+  if(el<3000){const m=MODS[s.rv.m];spl=`<div class="msp m${m.g}" style="animation-delay:${-el}ms"><div class="aut">⚡ MODIFIKATOR</div><div class="modi">${m.i}</div><div class="modn">${m.n}</div><p><b>${esc(s.rv.w)}</b>: ${m.d}</p></div>`}}
+ else if(s.modq&&s.modqAt){if(!mqSeen||mqSeen.at!==s.modqAt)mqSeen={at:s.modqAt,t:Date.now()};const el=Date.now()-mqSeen.t;
+  if(el<3000)spl=`<div class="msp m2" style="animation-delay:${-el}ms"><div class="aut">⚡ MODIFIKATOR-FELD</div><div class="modi">❓</div><div class="modn">Geheimer Modifikator</div><p>Hier gibt es keine Frage – wer zuerst buzzert, bekommt den Modifikator: <b>gut oder schlecht</b>!</p></div>`}
  const chips=Object.keys(s.scores).map(nm=>{const o=pv&&pv.scores[nm];const k=o===undefined?' pop':o!==s.scores[nm]?(s.scores[nm]<o?' drop':' bump'):'';return `<span class="chip${k}">${avHtml(A(s,nm),'1.7em',1)}${esc(nm)}${nm===name&&!host&&!tvm?' (du)':''}: <b>${s.scores[nm]}</b></span>`}).join('');
- let h=pen+`<h2 class="rb${fresh?' in':''}">Runde ${s.ri+1} von ${s.rn}${s.mult>1?` (Punkte ×${s.mult})`:''}</h2><div class="score">${chips}${host?'<button class="alt chip adbtn">± Punkte</button>':''}</div>`;
+ let h=pen+spl+`<h2 class="rb${fresh?' in':''}">Runde ${s.ri+1} von ${s.rn}${s.mult>1?` (Punkte ×${s.mult})`:''}</h2><div class="score">${chips}${host?'<button class="alt chip adbtn">± Punkte</button>':''}</div>`;
  const can=s.phase==='board'&&host;
  h+=`<div class="grid bd" style="grid-template-columns:repeat(${n},1fr);grid-template-rows:auto repeat(5,minmax(0,1fr))">`+s.cats.map((c,i)=>`<div class="cat${fresh?' in':''}" style="--d:${i}">${esc(c)}</div>`).join('');
  for(let r=0;r<5;r++)for(let c=0;c<n;c++){
@@ -394,12 +414,7 @@ function boardHtml(s,host,pv){
   const shake=!isNew&&s.fx&&s.fx.v<0&&fxEl<600;
   if(cdT.cid!==s.rl)cdT={cid:s.rl,t:Date.now()};
   const cel=Math.min(3000,Date.now()-cdT.t),cdh=cdN(3,cel);
-  let spl='';
-  if(s.modq&&s.modqAt&&!s.mod){if(!mqSeen||mqSeen.at!==s.modqAt)mqSeen={at:s.modqAt,t:Date.now()};const el=Date.now()-mqSeen.t;
-   if(el<3000)spl=`<div class="msp m2" style="animation-delay:${-el}ms"><div class="aut">⚡ MODIFIKATOR-FRAGE</div><div class="modi">❓</div><div class="modn">Geheimer Modifikator</div><p>Wer zuerst buzzert, bekommt ihn – <b>gut oder schlecht</b>!</p></div>`}
-  if(s.mod&&MODS[s.mod]&&s.modAt){if(!modSeen||modSeen.at!==s.modAt)modSeen={at:s.modAt,t:Date.now()};const el=Date.now()-modSeen.t;
-   if(el<3000){const m=MODS[s.mod];spl=`<div class="msp m${m.g}" style="animation-delay:${-el}ms"><div class="aut">⚡ MODIFIKATOR</div><div class="modi">${m.i}</div><div class="modn">${m.n}</div><p>für <b>${esc(s.modFor)}</b>: ${m.d}</p><p><b>${m.g===1?'👍 Gut':m.g===0?'👎 Schlecht':'⚠️ Riskant'}</b></p></div>`}}
-  h+=`${spl}<div class="ov${isNew?' in':''}"><div class="box${shake?' shake':''}"><div>${esc(s.cats[cur.c])} für ${cur.v}</div>${s.modq&&!s.mod?`<div class="modb m2">⚡ Modifikator-Frage: Wer zuerst buzzert, bekommt einen geheimen Modifikator</div>`:''}${s.mod&&MODS[s.mod]?`<div class="modb m${MODS[s.mod].g}${isNew?' in':''}">${MODS[s.mod].i} ${MODS[s.mod].n} für ${esc(s.modFor)}: ${MODS[s.mod].d}</div>`:''}${s.sec?`<div class="sec">🤫 Geheime Frage: ${esc(s.sec.to)} spielt um ${s.sec.stake}</div>`:''}${tvm&&s.ans!=null?'':`<div class="q">${esc(cur.q)}</div>`}`;
+  h+=`<div class="ov${isNew?' in':''}"><div class="box${shake?' shake':''}"><div>${esc(s.cats[cur.c])} für ${cur.v}</div>${s.modq?`<div class="modb m2">⚡ Modifikator-Feld: Keine Frage – wer zuerst buzzert, bekommt einen geheimen Modifikator</div>`:''}${s.sec?`<div class="sec">🤫 Geheime Frage: ${esc(s.sec.to)} spielt um ${s.sec.stake}</div>`:''}${s.modq?`<div class="modi">❓</div><div class="modn">Geheimer Modifikator</div>`:tvm&&s.ans!=null?'':`<div class="q">${esc(cur.q)}</div>`}`;
   if(cur.img&&!(s.ans!=null&&(cur.aimg||tvm))){
    const im=host?curImg:(imgC&&imgC.cid===s.cid?imgC.d:null);
    if(im){const an=imgAnim!==s.cid;imgAnim=s.cid;h+=`<img class="qimg${an?' in':''}" src="${esc(im)}" alt="">`}
@@ -417,9 +432,9 @@ function boardHtml(s,host,pv){
   }
   if(host){
    const ca=(((G[s.ri]||[])[cur.c]||{}).clues||[])[cur.r];
-   h+=`<div class="hostans">Nur für dich: ${esc(ca?ca.a:'')}${curMod&&!s.mod?` · Modifikator-Feld: ${MODS[curMod].i} ${MODS[curMod].n}`:''}</div>`;
-   const mm=(s.mod&&who===s.modFor)?MODS[s.mod]:null,sj=s.sec?`<button class="ok" id="jy">Richtig (+${s.sec.stake})</button><button class="bad" id="jn2">Falsch (−${s.sec.stake})</button>`:`<button class="ok" id="jy" ${who?'':'disabled'}>Richtig${mm?` (+${Math.round(cur.v*mm.w)+mm.b})`:''}</button><button class="bad" id="jn2" ${who?'':'disabled'}>Falsch${mm?` (−${Math.round(cur.v*mm.l)})`:''}</button>`;
-   h+=`<div class="hrow">${sj}${!s.sec&&!s.bz&&!s.cd?`<button class="gold" id="rl">Buzzer freigeben</button>`:''}<button class="gold" id="rv" ${s.ans!=null?'disabled':''}>Antwort zeigen</button><button class="alt adbtn" style="color:#fff">± Punkte</button><button class="alt" id="sk" style="color:#fff">Beenden</button></div>`;
+   h+=`<div class="hostans">Nur für dich: ${s.modq&&curMod?`${MODS[curMod].i} ${MODS[curMod].n}`:esc(ca?ca.a:'')}</div>`;
+   const mm=null,sj=s.sec?`<button class="ok" id="jy">Richtig (+${s.sec.stake})</button><button class="bad" id="jn2">Falsch (−${s.sec.stake})</button>`:`<button class="ok" id="jy" ${who?'':'disabled'}>Richtig${mm?` (+${Math.round(cur.v*mm.w)+mm.b})`:''}</button><button class="bad" id="jn2" ${who?'':'disabled'}>Falsch${mm?` (−${Math.round(cur.v*mm.l)})`:''}</button>`;
+   h+=`<div class="hrow">${s.modq?'':sj}${!s.sec&&!s.bz&&!s.cd?`<button class="gold" id="rl">Buzzer freigeben</button>`:''}${s.modq?'':`<button class="gold" id="rv" ${s.ans!=null?'disabled':''}>Antwort zeigen</button>`}<button class="alt adbtn" style="color:#fff">± Punkte</button><button class="alt" id="sk" style="color:#fff">Beenden</button></div>`;
   }else if(!tvm){
    if(s.sec)h+=`<p>${s.sec.to===name?'Nur du darfst diese Frage beantworten!':`Nur ${esc(s.sec.to)} darf antworten.`}</p>`;
    else{
@@ -444,6 +459,13 @@ function boardHtml(s,host,pv){
   h+=`</div></div>`;
  }
  return h;
+}
+function applyMod(who){
+ const m=MODS[curMod];if(!m||!(who in S.scores))return;
+ const d=m.f(S.clue.v),at=Date.now();
+ S.scores[who]=(S.scores[who]||0)+d;S.rv={m:curMod,w:who,d,at};
+ setTimeout(()=>{if(S&&S.rv&&S.rv.at===at){S.rv=null;push(true)}},3200);
+ setFx(who,d);finish();
 }
 function setFx(w,v){const id=Date.now()+Math.random();S.fx={w,v,id};setTimeout(()=>{if(S&&S.fx&&S.fx.id===id){S.fx=null;push(true)}},2600)}
 function adjust(n,sg){const a=Math.abs(parseInt(adjAmt,10))||0;if(!S||!a||!(n in S.scores))return;S.scores[n]+=sg*a;setFx(n,sg*a);push()}
@@ -470,7 +492,7 @@ function hostInit(t){
  const p=P=new Peer('jpd-'+code);
  p.on('error',e=>{if(P!==p)return;if(e.type==='unavailable-id'&&t<5){P=null;p.destroy();return hostInit(t+1)}leave('edit','Verbindungsfehler: '+e.type)});
  p.on('open',()=>{
-  S={host:name,ri:0,rn:G.length,mult:1,cats:[],used:[],phase:'lobby',clue:null,ans:null,queue:[],tried:[],scores:{},cid:0,bz:0,cd:0,rl:0,sec:null,mod:null,modFor:'',modAt:0,modq:0,modqAt:0,fx:null,lk:{},av:{}};loadRound(0);
+  S={host:name,ri:0,rn:G.length,mult:1,cats:[],used:[],phase:'lobby',clue:null,ans:null,queue:[],tried:[],scores:{},cid:0,bz:0,cd:0,rl:0,sec:null,mod:null,modFor:'',modAt:0,modq:0,modqAt:0,rv:null,fx:null,lk:{},av:{}};loadRound(0);
   role='host';view='game';busy=false;msg='';prev=null;render();
   hb=setInterval(()=>push(true),3000);
  });
@@ -521,7 +543,7 @@ function onMsg(c,d){
  }else if(d.t==='stake'&&c.pn&&S.phase==='sec2'&&c.pn===S.sec.to&&d.cid===S.cid){
   setStake(d.amt);
  }else if(d.t==='buzz'&&c.pn&&S.phase==='clue'&&!S.sec&&S.ans==null&&d.cid===S.cid&&!S.queue.some(x=>!S.tried.includes(x))&&!S.tried.includes(c.pn)&&!S.lk[c.pn]){
-  if(S.bz){if(curMod&&!S.mod){S.mod=curMod;S.modFor=c.pn;S.modAt=Date.now()}S.queue.push(c.pn);push()}
+  if(S.bz){if(S.modq){applyMod(c.pn);return}S.queue.push(c.pn);push()}
   else if(S.cd){const id=Date.now();S.lk[c.pn]=id;setTimeout(()=>{if(S&&S.lk&&S.lk[c.pn]===id){delete S.lk[c.pn];push()}},5000);push()}
  }
 }
@@ -535,8 +557,8 @@ function pick(c,r){
 function give(to){if(!S||S.phase!=='sec1'||!(to in S.scores))return;S.sec.to=to;S.phase='sec2';push()}
 function setStake(a){if(!S||S.phase!=='sec2')return;S.sec.stake=Math.min(1000,Math.max(100,Math.round(+a/100)*100||100));startClue(S.clue.c,S.clue.r,1)}
 function startClue(c,r,sec){
- const q=G[S.ri][c].clues[r];curImg=q.img||null;curAImg=q.aimg||null;
- S.phase='clue';S.cid=Date.now();S.clue={c,r,v:(r+1)*100*S.mult,q:q.q.slice(0,600),img:!!curImg,aimg:!!curAImg};if(!sec)S.sec=null;S.mod=null;S.modFor='';S.modAt=0;curMod=MD.get(c+'.'+r)||null;S.modq=curMod?1:0;S.modqAt=curMod?Date.now():0;
+ const q=G[S.ri][c].clues[r];curMod=sec?null:(MD.get(c+'.'+r)||null);curImg=curMod?null:(q.img||null);curAImg=curMod?null:(q.aimg||null);
+ S.phase='clue';S.cid=Date.now();S.clue={c,r,v:(r+1)*100*S.mult,q:curMod?'':q.q.slice(0,600),img:!!curImg,aimg:!!curAImg};if(!sec)S.sec=null;S.mod=null;S.modFor='';S.modAt=0;S.modq=curMod?1:0;S.modqAt=curMod?Date.now():0;
  S.queue=[];S.tried=[];S.ans=null;S.fx=null;S.lk={};S.bz=0;S.cd=0;S.rl=0;clearTimeout(bzT);
  if(curImg)conns.forEach(x=>{try{(x.pn||x.tv)&&x.send({t:'img',cid:S.cid,d:curImg})}catch(e){}});
  push();
@@ -552,7 +574,7 @@ function reveal(){const c=S.clue;S.ans=(G[S.ri][c.c].clues[c.r].a||'').slice(0,3
 function judge(ok){
  if(S.sec&&S.sec.to){const w=S.sec.to,v=S.sec.stake;S.scores[w]=(S.scores[w]||0)+(ok?v:-v);setFx(w,ok?v:-v);return finish(ok?w:null)}
  const who=S.queue.find(x=>!S.tried.includes(x));if(!who)return;
- const m=(S.mod&&who===S.modFor?MODS[S.mod]:null)||{w:1,l:1,b:0},d=ok?Math.round(S.clue.v*m.w)+m.b:-Math.round(S.clue.v*m.l);
+ const d=ok?S.clue.v:-S.clue.v;
  S.scores[who]=(S.scores[who]||0)+d;if(d)setFx(who,d);
  if(ok)return finish();
  S.tried.push(who);push();
