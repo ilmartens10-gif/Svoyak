@@ -173,6 +173,22 @@ body.tv .qr{width:clamp(140px,min(16vw,28vh),380px)}body.tv .lb-qt .code{font-si
 .ccc{display:flex;gap:8px;justify-content:center;margin:8px 0}
 .ce{background:var(--bg);color:var(--fg);border:2px solid transparent;border-radius:12px;font-size:22px;padding:6px 0;line-height:1.2}.ce.on{border-color:var(--blue);background:#fff}
 .cd{width:30px;height:30px;border-radius:50%;border:3px solid transparent;padding:0}.cd.on{border-color:var(--fg)}
+.msp{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(8,30,20,.92);color:#fff;text-align:center;padding:16px;pointer-events:none;animation:msp 3s ease both}
+.msp.m1{box-shadow:inset 0 0 0 8px #5be38b}.msp.m0{box-shadow:inset 0 0 0 8px #ff6b5e}.msp.m2{box-shadow:inset 0 0 0 8px #ffb347}
+.msp p{margin:4px 0;font-size:clamp(16px,3vh,28px)}body.tv .msp p{font-size:clamp(20px,3vw,56px)}
+@keyframes msp{0%{opacity:0}8%{opacity:1}86%{opacity:1}100%{opacity:0}}
+body.l main{min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center;align-items:center}
+body.l h1{font-size:clamp(44px,min(12vw,11vh),110px);margin:0 0 clamp(10px,3vh,34px)}
+body.l .c{min-height:0;width:100%;max-width:min(92vw,560px)}
+.login{display:flex;flex-direction:column;gap:clamp(10px,2vh,18px);width:100%}
+.login label{color:#cfe3d4;font-size:clamp(14px,2.2vh,20px);font-weight:600;margin:0}
+.login input{background:rgba(255,248,238,.12);border:2px solid rgba(255,248,238,.5);color:#fff8ee;font-size:clamp(20px,3.2vh,28px);padding:clamp(12px,2vh,18px);border-radius:16px;text-align:center}
+.login input:focus{outline:none;border-color:var(--gold)}.login input::placeholder{color:rgba(255,248,238,.5)}
+.login .mut{font-size:clamp(14px,2.2vh,20px);color:#cfe3d4;text-align:center;margin:0}.login p{text-align:center;margin:0}
+.login button{font-size:clamp(17px,2.8vh,24px);padding:clamp(13px,2.2vh,20px) 20px;border-radius:14px}
+.login .code{font-size:clamp(28px,5vh,46px)}.login .row{margin-top:4px!important}
+.login .ce{background:rgba(255,248,238,.14);color:#fff8ee;font-size:22px;padding:6px 0;border-radius:12px}.login .ce.on{border-color:var(--gold);background:rgba(255,248,238,.3)}
+.login .cd{padding:0;width:30px;height:30px;border-radius:50%}.login .cd.on{border-color:#fff}.login .ccl{color:#cfe3d4;text-align:center}
 main{position:relative;z-index:1}
 h1::before{content:'🎄 '}h1::after{content:' 🎄'}
 body::before{content:'';position:fixed;top:0;left:0;right:0;height:9px;z-index:15;pointer-events:none;background:repeating-linear-gradient(90deg,#d9382f 0 22px,#f4c542 22px 44px,#2f9e5b 44px 66px,#fff8ee 66px 88px);animation:twinkle 1.8s ease-in-out infinite alternate}
@@ -213,7 +229,7 @@ let board=(()=>{try{const j=JSON.parse(localStorage.getItem('jp_board3'));if(Arr
 const save=()=>{try{localStorage.setItem('jp_board3',JSON.stringify(board));return true}catch(e){return false}};
 try{if(!localStorage.getItem('jp_mig3')){try{localStorage.setItem('jp_board3_alt',JSON.stringify(board))}catch(e){}board=sample3();localStorage.setItem('jp_mig3','1');save()}}catch(e){}
 let view='home',role=null,name='',code='',R=null,S=null,msg='',busy=false,prev=null,lastJ='';
-let tv=false,cdT={cid:null,t:0},fxSeen=null,bzT=null,lkSeen={},SQ=new Set(),MD=new Map(),adj=false,adjAmt='100',myStake=500,er=0,G=[],curImg=null,imgC=null,imgAnim=null,curAImg=null,aimgC=null,aimgAnim=null;const has=q=>!!(q.q.trim()||q.img);
+let tv=false,cdT={cid:null,t:0},fxSeen=null,bzT=null,lkSeen={},SQ=new Set(),MD=new Map(),curMod=null,modSeen=null,mqSeen=null,pingT=null,adj=false,adjAmt='100',myStake=500,er=0,G=[],curImg=null,imgC=null,imgAnim=null,curAImg=null,aimgC=null,aimgAnim=null;const has=q=>!!(q.q.trim()||q.img);
 const EMO=['🦊','🐼','🐸','🦄','🐙','🦁','🐯','🐵','🐧','🦉','🐨','🐰','🤖','👽','👻','🎅','🤶','🧝','⛄','🦌','🐲','🦖','🐢','🐶'];
 const HATS=['','🎩','👑','🎓','🧢','🤠','👒','🎀'];
 const COL=['#b3202e','#1e7a47','#c98a00','#1f6f8b','#7b3fa0','#c2410c','#d6336c','#37474f'];
@@ -246,25 +262,25 @@ try{name=localStorage.getItem('jp_name')||''}catch(e){}
 const go=v=>{view=v;msg='';render()};
 
 function render(){
- const a=$('#app');document.body.classList.toggle('g',view==='game');document.body.classList.toggle('tv',view==='game'&&role==='tv');a.className=['home','host-name','join-code','join-name'].includes(view)?'c':'';
+ const a=$('#app');document.body.classList.toggle('g',view==='game');document.body.classList.toggle('tv',view==='game'&&role==='tv');document.body.classList.toggle('l',['home','host-name','join-code','join-name'].includes(view));a.className=['home','host-name','join-code','join-name'].includes(view)?'c':'';
  const err=`<p class="${busy?'mut':'err'}">${esc(msg)}</p>`;
  const nameField=`<label for="nm">Dein Name</label><input id="nm" maxlength="20" value="${esc(name)}" placeholder="z. B. Alex" autocomplete="nickname">`;
  const nav=(back,label)=>`<div class="row eq" style="margin-top:12px"><button class="alt" id="bk">← Zurück</button><button id="go" ${busy?'disabled':''}>${label}</button></div>`;
  if(view==='home'){
-  a.innerHTML=`<div class="card step"><p class="mut">Spiele МОЯК mit Freunden: Einer erstellt die Lobby (Moderator), die anderen treten mit dem Code bei und buzzern.</p>
+  a.innerHTML=`<div class="login step"><p class="mut">Spiele МОЯК mit Freunden: Einer erstellt die Lobby (Moderator), die anderen treten mit dem Code bei und buzzern.</p>
   <div class="stack"><button id="mk">Lobby erstellen</button><button id="jn">Lobby beitreten</button></div>
   <button class="alt" id="tv" style="width:100%;margin-top:10px">📺 Als Fernseher-Anzeige</button>
   </div>${err}`;
   $('#mk').onclick=()=>{tv=false;go('host-name')};$('#jn').onclick=()=>{tv=false;go('join-code')};$('#tv').onclick=()=>{tv=true;go('join-code')};
  }else if(view==='host-name'){
-  a.innerHTML=`<div class="card step">${nameField}${nav('home','Weiter zu den Fragen')}</div>${err}`;
+  a.innerHTML=`<div class="login step">${nameField}${nav('home','Weiter zu den Fragen')}</div>${err}`;
   $('#bk').onclick=()=>go('home');$('#go').onclick=()=>{name=$('#nm').value.trim().slice(0,20);if(!name){msg='Bitte gib einen Namen ein.';return render()}try{localStorage.setItem('jp_name',name)}catch(e){}go('edit')};
  }else if(view==='join-code'){
-  a.innerHTML=`<div class="card step"><label for="cd">${tv?'📺 Fernseher-Anzeige: ':''}Lobby-Code</label><input id="cd" maxlength="5" value="${esc(code.toUpperCase())}" placeholder="z. B. K7P2X" style="text-transform:uppercase" autocomplete="off">${nav('home',tv?'Verbinden':'Weiter')}</div>${err}`;
+  a.innerHTML=`<div class="login step"><label for="cd">${tv?'📺 Fernseher-Anzeige: ':''}Lobby-Code</label><input id="cd" maxlength="5" value="${esc(code.toUpperCase())}" placeholder="z. B. K7P2X" style="text-transform:uppercase" autocomplete="off">${nav('home',tv?'Verbinden':'Weiter')}</div>${err}`;
   $('#bk').onclick=()=>go('home');
   $('#go').onclick=()=>{const c=$('#cd').value.trim().toLowerCase();code=c;if(!/^[a-z0-9]{5}$/.test(c)){msg='Bitte einen gültigen 5-stelligen Code eingeben.';return render()}tv?startTv():go('join-name')};
  }else if(view==='join-name'){
-  a.innerHTML=`<div class="card step"><p>Lobby <span class="code">${esc(code.toUpperCase())}</span></p>${nameField}<div id="cc"></div>${nav('join-code','Beitreten')}</div>${err}`;
+  a.innerHTML=`<div class="login step"><p>Lobby <span class="code">${esc(code.toUpperCase())}</span></p>${nameField}<div id="cc"></div>${nav('join-code','Beitreten')}</div>${err}`;
   $('#bk').onclick=()=>go('join-code');$('#go').onclick=()=>start('player');$('#cc').innerHTML=ccHtml();bindCc();
  }else if(view==='edit')return renderEdit();
  else return renderGame();
@@ -378,7 +394,12 @@ function boardHtml(s,host,pv){
   const shake=!isNew&&s.fx&&s.fx.v<0&&fxEl<600;
   if(cdT.cid!==s.rl)cdT={cid:s.rl,t:Date.now()};
   const cel=Math.min(3000,Date.now()-cdT.t),cdh=cdN(3,cel);
-  h+=`<div class="ov${isNew?' in':''}"><div class="box${shake?' shake':''}"><div>${esc(s.cats[cur.c])} für ${cur.v}</div>${s.mod&&MODS[s.mod]?`<div class="modb m${MODS[s.mod].g}${isNew?' in':''}">${MODS[s.mod].i} ${MODS[s.mod].n}: ${MODS[s.mod].d}</div>`:''}${s.sec?`<div class="sec">🤫 Geheime Frage: ${esc(s.sec.to)} spielt um ${s.sec.stake}</div>`:''}${tvm&&s.ans!=null?'':`<div class="q">${esc(cur.q)}</div>`}`;
+  let spl='';
+  if(s.modq&&s.modqAt&&!s.mod){if(!mqSeen||mqSeen.at!==s.modqAt)mqSeen={at:s.modqAt,t:Date.now()};const el=Date.now()-mqSeen.t;
+   if(el<3000)spl=`<div class="msp m2" style="animation-delay:${-el}ms"><div class="aut">⚡ MODIFIKATOR-FRAGE</div><div class="modi">❓</div><div class="modn">Geheimer Modifikator</div><p>Wer zuerst buzzert, bekommt ihn – <b>gut oder schlecht</b>!</p></div>`}
+  if(s.mod&&MODS[s.mod]&&s.modAt){if(!modSeen||modSeen.at!==s.modAt)modSeen={at:s.modAt,t:Date.now()};const el=Date.now()-modSeen.t;
+   if(el<3000){const m=MODS[s.mod];spl=`<div class="msp m${m.g}" style="animation-delay:${-el}ms"><div class="aut">⚡ MODIFIKATOR</div><div class="modi">${m.i}</div><div class="modn">${m.n}</div><p>für <b>${esc(s.modFor)}</b>: ${m.d}</p><p><b>${m.g===1?'👍 Gut':m.g===0?'👎 Schlecht':'⚠️ Riskant'}</b></p></div>`}}
+  h+=`${spl}<div class="ov${isNew?' in':''}"><div class="box${shake?' shake':''}"><div>${esc(s.cats[cur.c])} für ${cur.v}</div>${s.modq&&!s.mod?`<div class="modb m2">⚡ Modifikator-Frage: Wer zuerst buzzert, bekommt einen geheimen Modifikator</div>`:''}${s.mod&&MODS[s.mod]?`<div class="modb m${MODS[s.mod].g}${isNew?' in':''}">${MODS[s.mod].i} ${MODS[s.mod].n} für ${esc(s.modFor)}: ${MODS[s.mod].d}</div>`:''}${s.sec?`<div class="sec">🤫 Geheime Frage: ${esc(s.sec.to)} spielt um ${s.sec.stake}</div>`:''}${tvm&&s.ans!=null?'':`<div class="q">${esc(cur.q)}</div>`}`;
   if(cur.img&&!(s.ans!=null&&(cur.aimg||tvm))){
    const im=host?curImg:(imgC&&imgC.cid===s.cid?imgC.d:null);
    if(im){const an=imgAnim!==s.cid;imgAnim=s.cid;h+=`<img class="qimg${an?' in':''}" src="${esc(im)}" alt="">`}
@@ -396,8 +417,8 @@ function boardHtml(s,host,pv){
   }
   if(host){
    const ca=(((G[s.ri]||[])[cur.c]||{}).clues||[])[cur.r];
-   h+=`<div class="hostans">Nur für dich: ${esc(ca?ca.a:'')}</div>`;
-   const mm=MODS[s.mod],sj=s.sec?`<button class="ok" id="jy">Richtig (+${s.sec.stake})</button><button class="bad" id="jn2">Falsch (−${s.sec.stake})</button>`:`<button class="ok" id="jy" ${who?'':'disabled'}>Richtig${mm?` (+${Math.round(cur.v*mm.w)+mm.b})`:''}</button><button class="bad" id="jn2" ${who?'':'disabled'}>Falsch${mm?` (−${Math.round(cur.v*mm.l)})`:''}</button>`;
+   h+=`<div class="hostans">Nur für dich: ${esc(ca?ca.a:'')}${curMod&&!s.mod?` · Modifikator-Feld: ${MODS[curMod].i} ${MODS[curMod].n}`:''}</div>`;
+   const mm=(s.mod&&who===s.modFor)?MODS[s.mod]:null,sj=s.sec?`<button class="ok" id="jy">Richtig (+${s.sec.stake})</button><button class="bad" id="jn2">Falsch (−${s.sec.stake})</button>`:`<button class="ok" id="jy" ${who?'':'disabled'}>Richtig${mm?` (+${Math.round(cur.v*mm.w)+mm.b})`:''}</button><button class="bad" id="jn2" ${who?'':'disabled'}>Falsch${mm?` (−${Math.round(cur.v*mm.l)})`:''}</button>`;
    h+=`<div class="hrow">${sj}${!s.sec&&!s.bz&&!s.cd?`<button class="gold" id="rl">Buzzer freigeben</button>`:''}<button class="gold" id="rv" ${s.ans!=null?'disabled':''}>Antwort zeigen</button><button class="alt adbtn" style="color:#fff">± Punkte</button><button class="alt" id="sk" style="color:#fff">Beenden</button></div>`;
   }else if(!tvm){
    if(s.sec)h+=`<p>${s.sec.to===name?'Nur du darfst diese Frage beantworten!':`Nur ${esc(s.sec.to)} darf antworten.`}</p>`;
@@ -408,10 +429,6 @@ function boardHtml(s,host,pv){
    }
   }
   h+=`</div></div>`;
- }
- if(s.phase==='mod'&&cur&&MODS[s.mod]){
-  const m=MODS[s.mod],isNew=!pv||pv.phase!=='mod'||pv.cid!==s.cid;
-  h+=`<div class="ov${isNew?' in':''}"><div class="box modbox m${m.g}"><div class="aut">⚡ MODIFIKATOR</div><div class="modi">${m.i}</div><div class="modn">${m.n}</div><p>${m.d}</p><p><b>${m.g===1?'👍 Gut':m.g===0?'👎 Schlecht':'⚠️ Riskant'}</b></p></div></div>`;
  }
  if((s.phase==='sec1'||s.phase==='sec2')&&cur&&s.sec){
   const isNew=!pv||pv.phase!==s.phase||pv.cid!==s.cid,sc=s.sec,others=Object.keys(s.scores).filter(x=>x!==sc.from);
@@ -453,7 +470,7 @@ function hostInit(t){
  const p=P=new Peer('jpd-'+code);
  p.on('error',e=>{if(P!==p)return;if(e.type==='unavailable-id'&&t<5){P=null;p.destroy();return hostInit(t+1)}leave('edit','Verbindungsfehler: '+e.type)});
  p.on('open',()=>{
-  S={host:name,ri:0,rn:G.length,mult:1,cats:[],used:[],phase:'lobby',clue:null,ans:null,queue:[],tried:[],scores:{},cid:0,bz:0,cd:0,rl:0,sec:null,mod:null,fx:null,lk:{},av:{}};loadRound(0);
+  S={host:name,ri:0,rn:G.length,mult:1,cats:[],used:[],phase:'lobby',clue:null,ans:null,queue:[],tried:[],scores:{},cid:0,bz:0,cd:0,rl:0,sec:null,mod:null,modFor:'',modAt:0,modq:0,modqAt:0,fx:null,lk:{},av:{}};loadRound(0);
   role='host';view='game';busy=false;msg='';prev=null;render();
   hb=setInterval(()=>push(true),3000);
  });
@@ -462,7 +479,7 @@ function hostInit(t){
   c.on('data',d=>onMsg(c,d));
   c.on('close',()=>{
    conns=conns.filter(x=>x!==c);
-   if(!S||!c.pn)return;
+   if(!S||!c.pn)return;if(conns.some(x=>x!==c&&x.pn===c.pn))return;
    if(S.phase==='lobby'){delete S.scores[c.pn];if(S.av)delete S.av[c.pn]}
    S.queue=S.queue.filter(x=>x!==c.pn);
    push();
@@ -474,26 +491,28 @@ function joinInit(){
  p.on('error',e=>{if(P!==p)return;e.type==='peer-unavailable'?leave('join-code','Lobby nicht gefunden. Bitte den Code prüfen.'):leave(tv?'join-code':'join-name','Verbindungsfehler: '+e.type)});
  p.on('open',()=>{
   const c=R=p.connect('jpd-'+code,{reliable:true});
-  c.on('open',()=>{role=tv?'tv':'player';view='game';busy=false;S=null;lastJ='';prev=null;msg='';c.send(tv?{t:'hello',tv:1}:{t:'hello',name,av:me});if(tv)try{navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}render()});
+  c.on('open',()=>{clearInterval(pingT);pingT=setInterval(()=>{try{c.open&&c.send({t:'ping'})}catch(e){}},2000);role=tv?'tv':'player';view='game';busy=false;S=null;lastJ='';prev=null;msg='';c.send(tv?{t:'hello',tv:1}:{t:'hello',name,av:me});if(tv)try{navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}render()});
   c.on('data',d=>{
    if(!d)return;
    if(d.t==='img'){imgC={cid:d.cid,d:d.d};if(S&&S.cid===d.cid)render();return}
    if(d.t==='aimg'){aimgC={cid:d.cid,d:d.d};if(S&&S.cid===d.cid)render();return}
-   if(d.t==='dup')return leave('join-name','Dieser Name ist in der Lobby schon vergeben.');
+   if(d.t==='dup')return leave('join-name','Dieser Name ist gerade belegt. War das deine alte Verbindung? Dann in ca. 10 Sekunden nochmal versuchen.');
    if(d.t==='state'){const j=JSON.stringify(d.s);if(j===lastJ)return;lastJ=j;S=d.s;render()}
   });
-  c.on('close',()=>{if(P===p)leave('home','Verbindung zur Lobby getrennt.')});
+  c.on('close',()=>{if(P===p)leave(tv?'join-code':'join-name','Verbindung getrennt – tritt mit demselben Namen wieder bei, deine Punkte bleiben erhalten.')});
  });
 }
 function onMsg(c,d){
- if(!d||!S)return;
+ if(!d||!S)return;c.last=Date.now();
  if(d.t==='hello'&&d.tv){c.tv=true;
   if(S.phase==='clue'&&curImg)try{c.send({t:'img',cid:S.cid,d:curImg})}catch(e){}
   if(S.phase==='clue'&&S.ans!=null&&curAImg)try{c.send({t:'aimg',cid:S.cid,d:curAImg})}catch(e){}
   push();return}
  if(d.t==='hello'&&typeof d.name==='string'&&d.name.trim()){
-  const nm=d.name.trim().slice(0,20),l=nm.toLowerCase();
-  if(l===S.host.toLowerCase()||conns.some(x=>x!==c&&x.pn&&x.pn.toLowerCase()===l)){try{c.send({t:'dup'})}catch(e){}setTimeout(()=>c.close(),400);return}
+  const l0=d.name.trim().slice(0,20).toLowerCase(),nm=Object.keys(S.scores).find(k=>k.toLowerCase()===l0)||d.name.trim().slice(0,20),l=nm.toLowerCase();
+  const old=conns.find(x=>x!==c&&x.pn&&x.pn.toLowerCase()===l);
+  if(l===S.host.toLowerCase()||(old&&Date.now()-(old.last||0)<7000)){try{c.send({t:'dup'})}catch(e){}setTimeout(()=>c.close(),400);return}
+  if(old){conns=conns.filter(x=>x!==old);try{old.close()}catch(e){}}
   c.pn=nm;{const a=d.av||{};S.av=S.av||{};S.av[nm]={e:EMO.includes(a.e)?a.e:'🙂',c:COL.includes(a.c)?a.c:COL[0],h:HATS.includes(a.h)?a.h:''}}
   if(!(nm in S.scores))S.scores[nm]=0;
   if(S.phase==='clue'&&curImg)try{c.send({t:'img',cid:S.cid,d:curImg})}catch(e){}
@@ -502,7 +521,7 @@ function onMsg(c,d){
  }else if(d.t==='stake'&&c.pn&&S.phase==='sec2'&&c.pn===S.sec.to&&d.cid===S.cid){
   setStake(d.amt);
  }else if(d.t==='buzz'&&c.pn&&S.phase==='clue'&&!S.sec&&S.ans==null&&d.cid===S.cid&&!S.queue.some(x=>!S.tried.includes(x))&&!S.tried.includes(c.pn)&&!S.lk[c.pn]){
-  if(S.bz){S.queue.push(c.pn);push()}
+  if(S.bz){if(curMod&&!S.mod){S.mod=curMod;S.modFor=c.pn;S.modAt=Date.now()}S.queue.push(c.pn);push()}
   else if(S.cd){const id=Date.now();S.lk[c.pn]=id;setTimeout(()=>{if(S&&S.lk&&S.lk[c.pn]===id){delete S.lk[c.pn];push()}},5000);push()}
  }
 }
@@ -510,14 +529,14 @@ function push(quiet){const m={t:'state',s:S};conns.forEach(c=>{try{c.open&&(c.pn
 function pick(c,r){
  if(!S||S.phase!=='board'||S.used[c][r])return;
  if(SQ.has(c+'.'+r)&&Object.keys(S.scores).length>1){S.phase='sec1';S.cid=Date.now();S.clue={c,r,v:(r+1)*100*S.mult};S.sec={from:'',to:null,stake:0};S.queue=[];S.tried=[];S.ans=null;S.fx=null;return push()}
- if(MD.has(c+'.'+r)){const id=MD.get(c+'.'+r),cid=S.cid=Date.now();S.phase='mod';S.mod=id;S.clue={c,r,v:(r+1)*100*S.mult};S.sec=null;S.queue=[];S.tried=[];S.ans=null;S.fx=null;push();setTimeout(()=>{if(S&&S.phase==='mod'&&S.cid===cid)startClue(c,r,0,id)},2800);return}
+
  startClue(c,r,0);
 }
 function give(to){if(!S||S.phase!=='sec1'||!(to in S.scores))return;S.sec.to=to;S.phase='sec2';push()}
 function setStake(a){if(!S||S.phase!=='sec2')return;S.sec.stake=Math.min(1000,Math.max(100,Math.round(+a/100)*100||100));startClue(S.clue.c,S.clue.r,1)}
-function startClue(c,r,sec,mod){
+function startClue(c,r,sec){
  const q=G[S.ri][c].clues[r];curImg=q.img||null;curAImg=q.aimg||null;
- S.phase='clue';S.cid=Date.now();S.clue={c,r,v:(r+1)*100*S.mult,q:q.q.slice(0,600),img:!!curImg,aimg:!!curAImg};if(!sec)S.sec=null;S.mod=mod||null;
+ S.phase='clue';S.cid=Date.now();S.clue={c,r,v:(r+1)*100*S.mult,q:q.q.slice(0,600),img:!!curImg,aimg:!!curAImg};if(!sec)S.sec=null;S.mod=null;S.modFor='';S.modAt=0;curMod=MD.get(c+'.'+r)||null;S.modq=curMod?1:0;S.modqAt=curMod?Date.now():0;
  S.queue=[];S.tried=[];S.ans=null;S.fx=null;S.lk={};S.bz=0;S.cd=0;S.rl=0;clearTimeout(bzT);
  if(curImg)conns.forEach(x=>{try{(x.pn||x.tv)&&x.send({t:'img',cid:S.cid,d:curImg})}catch(e){}});
  push();
@@ -533,16 +552,16 @@ function reveal(){const c=S.clue;S.ans=(G[S.ri][c.c].clues[c.r].a||'').slice(0,3
 function judge(ok){
  if(S.sec&&S.sec.to){const w=S.sec.to,v=S.sec.stake;S.scores[w]=(S.scores[w]||0)+(ok?v:-v);setFx(w,ok?v:-v);return finish(ok?w:null)}
  const who=S.queue.find(x=>!S.tried.includes(x));if(!who)return;
- const m=MODS[S.mod]||{w:1,l:1,b:0},d=ok?Math.round(S.clue.v*m.w)+m.b:-Math.round(S.clue.v*m.l);
+ const m=(S.mod&&who===S.modFor?MODS[S.mod]:null)||{w:1,l:1,b:0},d=ok?Math.round(S.clue.v*m.w)+m.b:-Math.round(S.clue.v*m.l);
  S.scores[who]=(S.scores[who]||0)+d;if(d)setFx(who,d);
  if(ok)return finish();
  S.tried.push(who);push();
 }
 function finish(){
- curImg=curAImg=null;clearTimeout(bzT);S.lk={};S.used[S.clue.c][S.clue.r]=1;
- S.phase='board';S.clue=null;S.sec=null;S.mod=null;S.cd=0;S.bz=0;S.ans=null;S.queue=[];S.tried=[];push();
+ curImg=curAImg=curMod=null;clearTimeout(bzT);S.lk={};S.used[S.clue.c][S.clue.r]=1;
+ S.phase='board';S.clue=null;S.sec=null;S.mod=null;S.modq=0;S.cd=0;S.bz=0;S.ans=null;S.queue=[];S.tried=[];push();
 }
-function leave(next,m){clearInterval(hb);clearTimeout(bzT);adj=false;const p=P;P=null;R=null;conns=[];S=null;prev=null;lastJ='';curImg=curAImg=imgC=aimgC=imgAnim=aimgAnim=null;role=null;busy=false;view=next||'home';msg=m||'';try{p&&p.destroy()}catch(e){}render()}
+function leave(next,m){clearInterval(hb);clearInterval(pingT);clearTimeout(bzT);adj=false;const p=P;P=null;R=null;conns=[];S=null;prev=null;lastJ='';curImg=curAImg=curMod=imgC=aimgC=imgAnim=aimgAnim=null;role=null;busy=false;view=next||'home';msg=m||'';try{p&&p.destroy()}catch(e){}render()}
 try{const qc=new URLSearchParams(location.search).get('c');if(qc&&/^[a-z0-9]{5}$/i.test(qc)){code=qc.toLowerCase();view='join-name'}}catch(e){}
 render();
 </script>
