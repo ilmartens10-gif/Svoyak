@@ -116,11 +116,19 @@ body.g:not(.tv) .chip{font-size:13px;padding:3px 10px;white-space:nowrap}
 body.g .score{flex-wrap:nowrap;overflow-x:auto;justify-content:safe center;scrollbar-width:none}body.g .score::-webkit-scrollbar{display:none}
 body.tv.g .tile{font-size:clamp(28px,min(5.5vw,8vh),110px)}
 .ov{overflow:hidden;padding:12px}
-.ov .box{max-height:calc(100dvh - 24px);display:flex;flex-direction:column;justify-content:center;padding:clamp(12px,3vh,24px)}
+.ov .box{max-height:calc(100dvh - 24px);display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;padding:clamp(12px,3vh,24px)}
 .ov.mod .box{overflow:auto}
 .ov .box>.buzz{align-self:center}.ov p{margin:6px 0}.ov .score{margin:4px 0}
 .q{font:700 clamp(16px,min(5vw,4.4vh),32px) Georgia,serif;margin:8px 0}
+.q.long{font-size:clamp(14px,min(3.5vw,2.7vh),23px);line-height:1.35}
+body.tv .q.long{font-size:clamp(22px,min(3vw,4vh),50px);line-height:1.3}
 .ans{padding:8px;margin:6px 0}
+.ans.long{font-size:clamp(14px,min(3.4vw,2.7vh),22px)}
+body.tv .ans.long{font-size:clamp(22px,min(3vw,4vh),48px)}
+.cdrow{display:flex;justify-content:center;margin-top:6px}
+.cdrow button{padding:6px 14px;font-size:14px;border-radius:999px}
+body.tv .cdrow button{font-size:clamp(14px,1.5vw,26px)}
+.chip.cdbtn.on{background:var(--ok);color:#fff;border-color:var(--ok)}
 .ov .qimg{max-height:min(30vh,300px);object-fit:contain;flex:0 1 auto;min-height:0}body.tv .ov .qimg{max-height:46vh}
 .buzz{padding:min(22px,3vh) 40px;font-size:clamp(20px,5vh,28px)}
 .hrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.hrow button{padding:8px 4px;font-size:14px;min-height:40px;width:100%}
@@ -225,24 +233,26 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mk=(n,c)=>({n,clues:c.map(y=>({q:y[0],a:y[1]}))});
 const sample3=()=>[
-[mk('Weihnachten',[['Wie viele Kerzen hat ein klassischer Adventskranz?','4'],['Welche Tiere ziehen den Schlitten des Weihnachtsmanns?','Rentiere'],['In welchem Land wurde der gedruckte Adventskalender erfunden?','Deutschland'],['Welcher Heilige gilt als Vorbild des Weihnachtsmanns?','Nikolaus von Myra'],['Welcher Charles-Dickens-Roman handelt vom geizigen Ebenezer Scrooge?','Eine Weihnachtsgeschichte']]),
- mk('Europa',[['Wie heißt die Hauptstadt von Österreich?','Wien'],['Welches Land ist für Tulpen und Windmühlen bekannt?','Niederlande'],['Wie heißt die Hauptstadt von Portugal?','Lissabon'],['Welches Meer liegt zwischen Italien und Kroatien?','Adria'],['Welcher Fluss fließt durch Budapest?','Donau']]),
- mk('Obst & Gemüse',[['Welche Farbe hat eine reife Banane?','Gelb'],['Welches orange Gemüse soll gut für die Augen sein?','Karotte'],['Welches Gemüse lässt beim Schneiden die Augen tränen?','Zwiebel'],['Aus welcher Frucht wird Wein gemacht?','Trauben'],['Welche Frucht hat eine stachelige Schale und oben eine Blätterkrone?','Ananas']]),
- mk('Alltag',[['Wie viele Tage hat eine Woche?','7'],['Welches Gerät klingelt morgens, damit man aufsteht?','Wecker'],['Welcher Wochentag liegt zwischen Montag und Mittwoch?','Dienstag'],['Welcher Monat ist der siebte des Jahres?','Juli'],['Wie viele Monate eines Jahres haben 31 Tage?','7']]),
- mk('Körper',[['Welches Organ pumpt das Blut durch den Körper?','Das Herz'],['Welcher Knochen ist der größte im menschlichen Körper?','Der Oberschenkelknochen'],['Welches Vitamin bildet der Körper durch Sonnenlicht?','Vitamin D'],['Welches ist das größte Organ des Menschen?','Die Haut'],['Wie viele Zähne hat ein Erwachsener mit Weisheitszähnen?','32']])],
-[mk('Advent & Co',[['Welches heiße Gewürzgetränk gibt es auf dem Weihnachtsmarkt?','Glühwein'],['Wie heißt der Weihnachtsmann auf Englisch?','Santa Claus'],['Welches Gebäck ist besonders aus Nürnberg bekannt?','Lebkuchen'],['In welchem Land bringt „La Befana“ Geschenke?','Italien'],['Wie nennt man die zwölf Nächte zwischen Weihnachten und Dreikönig?','Rauhnächte']]),
- mk('Mythen & Sagen',[['Wie heißt der griechische Göttervater?','Zeus'],['Welches Fabelwesen ist halb Mensch, halb Pferd?','Zentaur'],['Welcher Held der Nibelungensage badete im Drachenblut?','Siegfried'],['Welcher Fährmann bringt Tote über den Fluss Styx?','Charon'],['Welcher Held tötete in der Sage die Medusa?','Perseus']]),
- mk('Erfindungen',[['Wer gilt als Erfinder der Glühbirne in ihrer praktischen Form?','Thomas Edison'],['Wer erhielt 1876 das Patent auf das Telefon?','Alexander Graham Bell'],['Welcher Deutsche baute 1886 das erste Automobil mit Verbrennungsmotor?','Carl Benz'],['Wer erfand das Dynamit und stiftete den Nobelpreis?','Alfred Nobel'],['Welcher erste vollsynthetische Kunststoff wurde 1907 erfunden?','Bakelit']]),
- mk('Wetter & Jahreszeiten',[['In welcher Jahreszeit fällt normalerweise Schnee?','Winter'],['Wie heißt der bunte Bogen am Himmel bei Sonne und Regen?','Regenbogen'],['Wie nennt man gefrorene Regentropfen, die als Eiskörner fallen?','Hagel'],['Was hört man nach einem Blitz?','Donner'],['Wie nennt man einen extrem starken Sturm ab etwa 118 km/h?','Orkan']]),
- mk('Süßes',[['Aus welcher Bohne wird Schokolade gemacht?','Kakaobohne'],['Welches Land ist für Schokolade und Käse berühmt?','Schweiz'],['Welche Nuss steckt neben Kakao in Nutella?','Haselnuss'],['Welches längliche französische Gebäck ist mit Creme gefüllt und glasiert?','Éclair'],['Welche Bonner Firma erfand 1922 den Goldbären?','Haribo']])],
-[mk('Sprachen',[['Welche Sprache spricht man hauptsächlich in Spanien?','Spanisch'],['Wie sagt man „Danke“ auf Französisch?','Merci'],['Wie sagt man „Guten Tag“ auf Italienisch?','Buongiorno'],['Welche Schrift benutzt man in Russland?','Kyrillisch'],['Welche Sprache hat die meisten Muttersprachler weltweit?','Mandarin']]),
- mk('Rekorde der Erde',[['Welcher Kontinent ist der kälteste?','Antarktis'],['Welches ist das kleinste Land der Welt?','Vatikanstadt'],['Welcher Fluss gilt als der längste der Welt?','Nil'],['Wie heißt der höchste Berg Afrikas?','Kilimandscharo'],['Welches ist die größte Insel der Welt?','Grönland']]),
- mk('Kino-Klassiker',[['Wie heißt der Film von 1975 über einen gefährlichen Hai?','Der weiße Hai'],['Wie heißt der graue Zauberer in „Der Herr der Ringe“?','Gandalf'],['Welcher Schauspieler spielt Jack Sparrow?','Johnny Depp'],['Wie heißt das Raumschiff von Han Solo?','Millennium Falke'],['Wer führte Regie bei „Pulp Fiction“?','Quentin Tarantino']]),
- mk('Zahlen',[['Wie viele Tage hat ein Februar in einem normalen Jahr?','28'],['Wie viele Seiten hat ein Sechseck?','6'],['Wie viele Minuten dauert ein Fußballspiel regulär?','90'],['Wie viele Tasten hat ein Klavier üblicherweise?','88'],['Wie viele Sekunden hat ein Tag?','86400']]),
- mk('Vögel & Insekten',[['Wie nennt man das männliche Huhn?','Hahn'],['Wie viele Beine hat ein Insekt?','6'],['Welcher flugunfähige Vogel lebt in der Antarktis?','Pinguin'],['Welcher Vogel legt das größte Ei?','Strauß'],['Wie nennt man die Verwandlung von der Raupe zum Schmetterling?','Metamorphose']])]];
+[mk('Hunger Games 🍽️',[['Essen erraten: 🔥 🐶','Hotdog'],['Essen erraten: 🐟 🍚 🥑 🥢','Sushi'],['Essen erraten: 🧀 🍞 🍷 🔥 🇨🇭','Käsefondue'],['Essen erraten: 🐝 🪡 🍰','Bienenstich'],['Essen erraten: 👑 🥞 🍇 🇦🇹','Kaiserschmarrn']]),
+ mk('Musiker erraten 🎤',[['Er trug oft einen einzelnen Glitzerhandschuh, machte den Moonwalk weltberühmt und gilt als „King of Pop“.','Michael Jackson'],['Ihre Fans heißen „Swifties“, ihre „Eras Tour“ brach weltweit Rekorde und sie sang „Shake It Off“.','Taylor Swift'],['Der britische Frontmann mit legendärem Schnurrbart begeisterte 1985 bei Live Aid mit „Bohemian Rhapsody“.','Freddie Mercury'],['Er stammt aus Detroit, heißt bürgerlich Marshall Mathers und ist auch unter dem Alter Ego „Slim Shady“ bekannt.','Eminem'],['Dieser blinde US-Musiker gewann 25 Grammys, spielt meisterhaft Klavier und Mundharmonika und sang „Superstition“.','Stevie Wonder']]),
+ mk('Tier-Fakt oder Lüge? 🐾',[['Fakt oder Lüge? Wombats machen würfelförmige Kacke.','Fakt! (Durch ihre spezielle Darmwand entstehen tatsächlich kleine Würfel, die nicht wegrollen.)'],['Fakt oder Lüge? Goldfische haben nur ein Gedächtnis von drei Sekunden.','Lüge! (Goldfische können sich Dinge tatsächlich mehrere Monate lang merken.)'],['Fakt oder Lüge? Kraken haben drei Herzen und blaues Blut.','Fakt! (Zwei Herzen versorgen die Kiemen, eines den Körper; Kupfer im Blut färbt es blau.)'],['Fakt oder Lüge? Pinguine können ihre Knie nicht beugen.','Lüge! (Ihre Knie sind unter den Federn versteckt, aber voll beweglich.)'],['Fakt oder Lüge? Die Zunge eines Blauwals kann ungefähr so viel wiegen wie ein kleiner Elefant.','Fakt! (Sie kann bis zu rund 3 bis 4 Tonnen wiegen.)']]),
+ mk('Schlecht erklärt: Filme 🎬',[['Ein Junge wohnt in einem Schrank unter der Treppe, bis ein riesiger Fremder ihn in ein Internat entführt.','Harry Potter (und der Stein der Weisen)'],['Eine Gruppe Männer wandert neun Stunden lang durch die Gegend, um einen alten Ring loszuwerden.','Der Herr der Ringe'],['Ein alleinerziehender Vater durchquert mit einer vergesslichen Fremden den Ozean, um seinen Sohn zu finden.','Findet Nemo'],['Ein Milliardär mit Kindheitstrauma verkleidet sich nachts als Fledermaus, statt einfach zur Therapie zu gehen.','Batman'],['Ein sprechender Waschbär, ein wütender Baum und ein paar Kriminelle retten die Galaxie mithilfe eines Walkmans.','Guardians of the Galaxy']]),
+ mk('Wörtlich übersetzt 🤡',[['Welcher bekannte Hit heißt wörtlich übersetzt: „Schüttle es ab“?','Shake It Off (Taylor Swift)'],['Welche beliebte Netflix-Serie heißt wörtlich übersetzt: „Fremdere Dinge“?','Stranger Things'],['Welcher legendäre Meme-Song heißt wörtlich übersetzt: „Werde dich niemals aufgeben“?','Never Gonna Give You Up (Rick Astley)'],['Welcher Rock-Klassiker heißt wörtlich übersetzt: „Riecht nach Teenager-Geist“?','Smells Like Teen Spirit (Nirvana)'],['Welcher Disco-Hit heißt wörtlich „Am Leben bleiben“ und dient oft als Taktgeber für die Herzdruckmassage?','Stayin’ Alive (Bee Gees)']])],
+[mk('1-Stern-Bewertungen ⭐',[['★☆☆☆☆ „Sieht aus wie ein überdimensionaler Strommast, bei dem der Elektriker die Kabel vergessen hat. Komplett zugig, null Wände, im Winter absolut ungemütlich. Habe zwanzig Minuten lang nach einer Steckdose gesucht, um mein Handy an diesem riesigen Stahlgerüst aufzuladen – Fehlanzeige. Wofür steht das Ding überhaupt da?“','Eiffelturm'],['★☆☆☆☆ „Absolut stümperhafte Bauarbeit. Der ganze Kasten hängt komplett auf halb acht – jeder Azubi mit einer Wasserwaage aus dem Baumarkt hätte das besser hingekriegt. Habe die ganze Zeit mein Wasser festgehalten, weil ich Angst hatte, dass es mir vom Tisch rutscht. Wenn man schon Eintritt verlangt, kann man wohl erwarten, dass das Gebäude wenigstens gerade steht.“','Schiefer Turm von Pisa'],['★☆☆☆☆ „Überall Sand. Wirklich überall. Hätte da nicht wenigstens mal jemand kurz durchfegen können, bevor die Besucher kommen? Außerdem sind die Dinger völlig veraltet – kein Aufzug, keine Klimaanlage, und ganz oben ist es so spitz, dass man nicht mal vernünftig eine Picknickdecke ausbreiten kann. 4.500 Jahre Zeit gehabt und trotzdem nicht fertig gedacht.“','Pyramiden von Gizeh'],['★☆☆☆☆ „Völlig übertrieben lang. Man läuft und läuft und kommt einfach nicht ans Ende – wer baut denn sowas ohne Abkürzungen oder wenigstens ein Rollband wie am Flughafen? Außerdem versperrt das Ding einem permanent die Aussicht auf die andere Seite. Ein Stern trotzdem, weil tatsächlich keine Mongolen da waren.“','Chinesische Mauer'],['★☆☆☆☆ „Einfach nur ein riesiges Loch im Boden. Wer hat da bitte vergessen, wieder zuzuschütten? Kein Dach, kaum Schatten, und wenn einem der Autoschlüssel reinfällt, guckt man blöd aus der Wäsche. Für ein ‚Weltwunder‘ war mir da eindeutig zu wenig da. Nächstes Mal fahre ich wieder in die Kiesgrube um die Ecke, da sind die Parkplätze wenigstens kostenlos.“','Grand Canyon']]),
+ mk('Wirtschaft 💰',[['Wie heißt die offizielle Währung von Japan?','Yen'],['Mit welcher Währung bezahlt man in der Schweiz?','Schweizer Franken'],['Wie heißt die offizielle Währung von Polen?','Złoty'],['Mit welcher Währung bezahlt man in Thailand?','Baht'],['Wie heißt die offizielle Währung von Südafrika?','Rand']]),
+ mk('Cocktail oder Wrestling? 🍸',[['Cocktail oder Wrestling-Move? „Zombie“','Cocktail (Starker Tiki-Cocktail mit mehreren Rumsorten und Fruchtsäften)'],['Cocktail oder Wrestling-Move? „Sweet Chin Music“','Wrestling-Move (Der berühmte Superkick von Shawn Michaels)'],['Cocktail oder Wrestling-Move? „Brain Hemorrhage“','Cocktail / Shot (Pfirsichlikör, Baileys und Grenadine)'],['Cocktail oder Wrestling-Move? „Spanish Fly“','Wrestling-Move (Spektakulärer Rückwärtssalto mit Gegner vom Ringseil)'],['Cocktail oder Wrestling-Move? „Corpse Reviver No. 2“','Cocktail (Klassiker mit Gin, Cointreau, Lillet Blanc, Zitrone und Absinth)']]),
+ mk('IKEA oder Metal-Band? 🎸',[['IKEA-Produkt oder Metal-Band? „KALLAX“','IKEA-Produkt (Das bekannte Würfelregal)'],['IKEA-Produkt oder Metal-Band? „Amon Amarth“','Metal-Band (Schwedische Viking-/Death-Metal-Band)'],['IKEA-Produkt oder Metal-Band? „BLÅHAJ“','IKEA-Produkt (Der legendäre blaue Plüschhai)'],['IKEA-Produkt oder Metal-Band? „Satyricon“','Metal-Band (Norwegische Black-Metal-Band)'],['IKEA-Produkt oder Metal-Band? „DRÖNA“','IKEA-Produkt (Stoff-Aufbewahrungsbox fürs Regal)']]),
+ mk('Skurrile Gesetze ⚖️',[['In welchem asiatischen Stadtstaat ist der Verkauf und Import von Kaugummi seit 1992 grundsätzlich verboten?','Singapur'],['In der Schweiz ist es gesetzlich verboten, nur ein einziges Exemplar dieses niedlichen Nagetiers zu halten.','Meerschweinchen'],['Was darf einem in Deutschland auf der Autobahn gesetzlich nicht ausgehen, weil sonst ein Bußgeld droht?','Treibstoff / Benzin / Sprit'],['In Venedig drohen hohe Geldstrafen, wenn man auf dem Markusplatz welche Tiere füttert?','Tauben'],['In der französischen Stadt Châteauneuf-du-Pape verbietet eine Verordnung von 1954 die Landung welcher Objekte?','UFOs / fliegende Untertassen']])],
+[mk('Jahr erraten 📅',[['In welchem Jahr fiel die Berliner Mauer?','1989'],['In welchem Jahr wurde der Euro als Bargeld (Münzen und Scheine) eingeführt?','2002'],['In welchem Jahr landete Apollo 11 erstmals mit Menschen auf dem Mond?','1969'],['In welchem Jahr stellte Steve Jobs das allererste iPhone vor?','2007'],['In welchem Jahr wurde das allererste YouTube-Video („Me at the zoo“) hochgeladen?','2005']]),
+ mk('Weltrekord oder Quatsch? 🏆',[['Weltrekord oder Quatsch? Der Rekord für gleichzeitig übereinander angezogene T-Shirts liegt bei über 250 Stück.','Weltrekord! (Ted Hastings zog 2019 in Kanada 260 T-Shirts gleichzeitig an.)'],['Weltrekord oder Quatsch? Ein Finne hielt offiziell 47 Minuten lang die Luft an, während er in einer Sauna saß.','Quatsch! (Der echte Rekord ohne reinen Sauerstoff liegt bei knapp 12 Minuten.)'],['Weltrekord oder Quatsch? Der längste offiziell gemessene Flug eines Huhns dauerte 13 Sekunden.','Weltrekord! (Steht seit Jahrzehnten im Guinness-Buch der Rekorde.)'],['Weltrekord oder Quatsch? Der Weltrekord im Kirschkern-Weitspucken liegt bei über 28 Metern.','Weltrekord! (Brian Krause spuckte einen Kirschkern 28,51 Meter weit.)'],['Weltrekord oder Quatsch? Eine Katze in England schnurrte offiziell 14 Stunden am Stück mit 112 Dezibel.','Quatsch! (Der echte Lautstärke-Rekord einer Hauskatze liegt bei rund 67,8 Dezibel.)']]),
+ mk('Echter Ort oder Fake? 🏘️',[['Echter Ort in Deutschland oder erfunden? „Lederhose“','Echter Ort! (Gemeinde in Thüringen)'],['Echter Ort in Deutschland oder erfunden? „Unterkartoffelbach“','Erfunden! (Klingt gemütlich, steht aber auf keiner Landkarte.)'],['Echter Ort in Deutschland oder erfunden? „Katzenhirn“','Echter Ort! (Ortsteil von Mindelheim in Bayern)'],['Echter Ort in Deutschland oder erfunden? „Schnitzelberg am See“','Erfunden! (Leider kein echtes deutsches Urlaubsziel.)'],['Echter Ort in Deutschland oder erfunden? „Oberhässlich“','Echter Ort! (Ortsteil von Dippoldiswalde in Sachsen)']]),
+ mk('Phobien-Check 😱',[['Wovor hat jemand Angst, der unter „Arachnophobie“ leidet?','Spinnen'],['Wovor haben Menschen mit „Coulrophobie“ panische Angst?','Clowns'],['Was fürchtet jemand, der unter „Nomophobie“ leidet?','Ohne Smartphone / unerreichbar zu sein'],['Wovor hat jemand Angst, der unter „Pogonophobie“ leidet?','Bärte'],['Wovor hat jemand Angst, der unter „Arachibutyrophobie“ leidet?','Dass Erdnussbutter am Gaumen kleben bleibt']]),
+ mk('Wofür steht das? 🔤',[['Wofür steht die weltbekannte Internet-Abkürzung „LOL“?','Laughing Out Loud (Laut auflachen)'],['Wofür steht der Name der Süßigkeiten-Marke „HARIBO“?','Hans Riegel Bonn'],['Wofür steht der Name der Supermarktkette „ALDI“?','Albrecht Diskont'],['Wofür steht „SIM“ bei einer SIM-Karte?','Subscriber Identity Module'],['Wofür stehen die vier Buchstaben des Möbelhauses „IKEA“?','Ingvar Kamprad Elmtaryd Agunnaryd']])]];
 let board=(()=>{try{const j=JSON.parse(localStorage.getItem('jp_board3'));if(Array.isArray(j)&&j.length===3)return j}catch(e){}try{const o=JSON.parse(localStorage.getItem('jp_board'));if(Array.isArray(o)&&o.length)return [o,[],[]]}catch(e){}return sample3()})();
 const save=()=>{try{localStorage.setItem('jp_board3',JSON.stringify(board));return true}catch(e){return false}};
-try{if(!localStorage.getItem('jp_mig5')){try{localStorage.setItem('jp_board3_alt3',JSON.stringify(board))}catch(e){}board=sample3();localStorage.setItem('jp_mig5','1');save()}}catch(e){}
+try{if(!localStorage.getItem('jp_mig6')){try{localStorage.setItem('jp_board3_alt4',JSON.stringify(board))}catch(e){}board=sample3();localStorage.setItem('jp_mig6','1');save()}}catch(e){}
+let useCd=(()=>{try{return localStorage.getItem('jp_cd')!=='0'}catch(e){return true}})();
+const toggleCd=()=>{useCd=!useCd;try{localStorage.setItem('jp_cd',useCd?'1':'0')}catch(e){}render()};
 let view='home',role=null,name='',code='',R=null,S=null,msg='',busy=false,prev=null,lastJ='';
 let tv=false,cdT={cid:null,t:0},fxSeen=null,bzT=null,lkSeen={},SQ=new Set(),MD=new Map(),curMod=null,modSeen=null,mqSeen=null,rvSeen=null,pingT=null,adj=false,adjAmt='100',myStake=500,er=0,G=[],curImg=null,imgC=null,imgAnim=null,curAImg=null,aimgC=null,aimgAnim=null;const has=q=>!!(q.q.trim()||q.img);
 const EMO=['🦊','🐼','🐸','🦄','🐙','🦁','🐯','🐵','🐧','🦉','🐨','🐰','🤖','👽','👻','🎅','🤶','🧝','⛄','🦌','🐲','🦖','🐢','🐶'];
@@ -306,7 +316,7 @@ function renderEdit(){
  im=(i,j,k,q,t)=>`<span class="imc">${q[k]?`<img class="th" src="${esc(q[k])}" alt=""><button class="bad" data-rm="${i}.${j}.${k}">✕</button>`:''}<label class="imb" title="Bild ${t}">🖼 ${t}<input type="file" accept="image/*" hidden data-img="${i}.${j}.${k}"></label></span>`;
  $('#app').innerHTML=`<div class="row eq"><button class="alt" id="bk">← Zurück</button><button class="gold" id="mkb" ${busy?'disabled':''}>Lobby erstellen</button></div>
  <div class="row eq tabs" style="margin-top:10px">${[0,1,2].map(i=>`<button class="${i===er?'':'alt'}" data-tab="${i}">Runde ${i+1}</button>`).join('')}</div>
- <div class="row eq" style="margin-top:10px"><button class="alt" id="ac" ${rd.length>=6?'disabled':''}>+ Kategorie</button><button class="alt" id="rs">Beispiel laden</button></div>
+ <div class="row eq" style="margin-top:10px"><button class="alt" id="ac" ${rd.length>=6?'disabled':''}>+ Kategorie</button><button class="alt" id="rs">Beispiel laden</button><button class="${useCd?'ok':'alt'} cdbtn" id="cd">⏱ Buzzer-Countdown (3s): ${useCd?'AN':'AUS'}</button></div>
  <p class="mut">Hallo ${esc(name)}! Pro Kategorie bis zu 5 Fragen, in Runde ${er+1} zählen sie ×${er+1}. Zu Frage und Antwort kannst du je ein Bild hinzufügen (🖼); das Antwortbild erscheint erst bei „Antwort zeigen“. Leere Felder und leere Runden werden übersprungen. Alles wird in diesem Browser gespeichert.</p><p class="${busy?'mut':'err'}">${esc(msg)}</p>`+
  rd.map((c,i)=>`<div class="card ed"><div class="row"><input data-i="${i}" data-f="n" value="${esc(c.n)}" placeholder="Kategorie ${i+1}"><button class="bad" data-del="${i}" style="flex:0 0 auto">Löschen</button></div>`+
  c.clues.map((q,j)=>`<div class="r"><b>${(j+1)*100*(er+1)}</b><input data-i="${i}" data-j="${j}" data-f="q" value="${esc(q.q)}" placeholder="Frage"><input data-i="${i}" data-j="${j}" data-f="a" value="${esc(q.a)}" placeholder="Antwort"></div><div class="r" style="padding-left:60px">${im(i,j,'img',q,'Frage')}${im(i,j,'aimg',q,'Antwort')}</div>`).join('')+`</div>`).join('');
@@ -315,6 +325,7 @@ function renderEdit(){
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{er=+b.dataset.tab;msg='';render()});
  $('#ac').onclick=()=>{rd.push({n:'',clues:[0,1,2,3,4].map(()=>({q:'',a:''}))});save();render()};
  $('#rs').onclick=()=>{board=sample3();save();render()};
+ $('#cd').onclick=toggleCd;
  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{rd.splice(+b.dataset.del,1);save();render()});
  document.querySelectorAll('input[data-f]').forEach(inp=>inp.oninput=()=>{const c=rd[+inp.dataset.i];if(inp.dataset.f==='n')c.n=inp.value;else c.clues[+inp.dataset.j][inp.dataset.f]=inp.value;save()});
  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const [i,j,k]=ij(b.dataset.rm);delete rd[i].clues[j][k];save();render()});
@@ -347,6 +358,7 @@ function renderGame(){
  if(g('#rv'))g('#rv').onclick=reveal;
  if(g('#sk'))g('#sk').onclick=()=>finish();
  document.querySelectorAll('.adbtn').forEach(b=>b.onclick=()=>{adj=true;render()});
+ document.querySelectorAll('.cdbtn').forEach(b=>b.onclick=toggleCd);
  if(g('#adx'))g('#adx').onclick=()=>{adj=false;render()};
  if(g('#aa'))g('#aa').oninput=()=>{adjAmt=g('#aa').value};
  document.querySelectorAll('[data-adj]').forEach(b=>b.onclick=()=>{const v=b.dataset.adj,i=v.lastIndexOf('|');adjust(v.slice(0,i),+v.slice(i+1))});
@@ -375,7 +387,7 @@ function lobbyHtml(s,host,pv){
  <div class="lb-p">${av||'<span class="lb-w">Noch niemand da – scanne den QR-Code!</span>'}</div>
  ${host||tvm?`<div class="lb-q">${qrHtml()}<div class="lb-qt"><small>Lobby-Code</small><b class="code">${esc(code.toUpperCase())}</b><span class="lb-w">QR-Code scannen oder Code eingeben</span></div></div>`:''}
  <div class="lb-m">👑 Moderator: <b>${esc(s.host)}</b> · <b>${names.length}</b> ${names.length===1?'Spieler':'Spieler'}</div>
- ${host?`<button class="gold lb-go" id="st" ${names.length?'':'disabled'}>${names.length?'🎄 Spiel starten':'Warte auf Mitspieler …'}</button>`:tvm?'':`<div class="lb-w"><span class="spin">❄</span> Warte auf den Moderator<span class="dots"></span></div>`}</div>`;
+ ${host?`<button class="${useCd?'ok':'alt'} cdbtn" style="flex:none">⏱ Buzzer-Countdown (3s): ${useCd?'AN':'AUS'}</button><button class="gold lb-go" id="st" ${names.length?'':'disabled'}>${names.length?'🎄 Spiel starten':'Warte auf Mitspieler …'}</button>`:tvm?'':`<div class="lb-w"><span class="spin">❄</span> Warte auf den Moderator<span class="dots"></span></div>`}</div>`;
 }
 function boardHtml(s,host,pv){
  const tvm=role==='tv',n=s.cats.length,cur=s.clue,fresh=!pv||pv.phase==='lobby'||pv.ri!==s.ri,open=s.used.flat().filter(x=>!x).length;
@@ -388,7 +400,7 @@ function boardHtml(s,host,pv){
  else if(s.modq&&s.modqAt){if(!mqSeen||mqSeen.at!==s.modqAt)mqSeen={at:s.modqAt,t:Date.now()};const el=Date.now()-mqSeen.t;
   if(el<3000)spl=`<div class="msp m2" style="animation-delay:${-el}ms"><div class="aut">⚡ MODIFIKATOR-FELD</div><div class="modi">❓</div><div class="modn">Geheimer Modifikator</div><p>Hier gibt es keine Frage – wer zuerst buzzert, bekommt den Modifikator: <b>gut oder schlecht</b>!</p></div>`}
  const chips=Object.keys(s.scores).map(nm=>{const o=pv&&pv.scores[nm];const k=o===undefined?' pop':o!==s.scores[nm]?(s.scores[nm]<o?' drop':' bump'):'';return `<span class="chip${k}">${avHtml(A(s,nm),'1.7em',1)}${esc(nm)}${nm===name&&!host&&!tvm?' (du)':''}: <b>${s.scores[nm]}</b></span>`}).join('');
- let h=pen+spl+`<h2 class="rb${fresh?' in':''}">Runde ${s.ri+1} von ${s.rn}${s.mult>1?` (Punkte ×${s.mult})`:''}</h2><div class="score">${chips}${host?'<button class="alt chip adbtn">± Punkte</button>':''}</div>`;
+ let h=pen+spl+`<h2 class="rb${fresh?' in':''}">Runde ${s.ri+1} von ${s.rn}${s.mult>1?` (Punkte ×${s.mult})`:''}</h2><div class="score">${chips}${host?`<button class="alt chip adbtn">± Punkte</button><button class="alt chip cdbtn${useCd?' on':''}">⏱ 3s: ${useCd?'AN':'AUS'}</button>`:''}</div>`;
  const can=s.phase==='board'&&host;
  h+=`<div class="grid bd" style="grid-template-columns:repeat(${n},1fr);grid-template-rows:auto repeat(5,minmax(0,1fr))">`+s.cats.map((c,i)=>`<div class="cat${fresh?' in':''}" style="--d:${i}">${esc(c)}</div>`).join('');
  for(let r=0;r<5;r++)for(let c=0;c<n;c++){
@@ -414,14 +426,14 @@ function boardHtml(s,host,pv){
   const shake=!isNew&&s.fx&&s.fx.v<0&&fxEl<600;
   if(cdT.cid!==s.rl)cdT={cid:s.rl,t:Date.now()};
   const cel=Math.min(3000,Date.now()-cdT.t),cdh=cdN(3,cel);
-  h+=`<div class="ov${isNew?' in':''}"><div class="box${shake?' shake':''}"><div>${esc(s.cats[cur.c])} für ${cur.v}</div>${s.modq?`<div class="modb m2">⚡ Modifikator-Feld: Keine Frage – wer zuerst buzzert, bekommt einen geheimen Modifikator</div>`:''}${s.sec?`<div class="sec">🤫 Geheime Frage: ${esc(s.sec.to)} spielt um ${s.sec.stake}</div>`:''}${s.modq?`<div class="modi">❓</div><div class="modn">Geheimer Modifikator</div>`:tvm&&s.ans!=null?'':`<div class="q">${esc(cur.q)}</div>`}`;
+  h+=`<div class="ov${isNew?' in':''}"><div class="box${shake?' shake':''}"><div>${esc(s.cats[cur.c])} für ${cur.v}</div>${s.modq?`<div class="modb m2">⚡ Modifikator-Feld: Keine Frage – wer zuerst buzzert, bekommt einen geheimen Modifikator</div>`:''}${s.sec?`<div class="sec">🤫 Geheime Frage: ${esc(s.sec.to)} spielt um ${s.sec.stake}</div>`:''}${s.modq?`<div class="modi">❓</div><div class="modn">Geheimer Modifikator</div>`:tvm&&s.ans!=null?'':`<div class="q${cur.q.length>140?' long':''}">${esc(cur.q)}</div>`}`;
   if(cur.img&&!(s.ans!=null&&(cur.aimg||tvm))){
    const im=host?curImg:(imgC&&imgC.cid===s.cid?imgC.d:null);
    if(im){const an=imgAnim!==s.cid;imgAnim=s.cid;h+=`<img class="qimg${an?' in':''}" src="${esc(im)}" alt="">`}
    else h+=`<p style="color:#dfe3ff">Bild wird geladen<span class="dots"></span></p>`;
   }
   if(s.ans!=null){
-   h+=`<div class="ans${!isNew&&pv.ans==null?' in':''}">Antwort: ${esc(s.ans)}</div>`;
+   h+=`<div class="ans${!isNew&&pv.ans==null?' in':''}${s.ans.length>55?' long':''}">Antwort: ${esc(s.ans)}</div>`;
    if(cur.aimg){const a=host?curAImg:(aimgC&&aimgC.cid===s.cid?aimgC.d:null);
     if(a){const an=aimgAnim!==s.cid;aimgAnim=s.cid;h+=`<img class="qimg${an?' in':''}" src="${esc(a)}" alt="">`}
     else h+=`<p style="color:#dfe3ff">Bild wird geladen<span class="dots"></span></p>`;}
@@ -434,7 +446,7 @@ function boardHtml(s,host,pv){
    const ca=(((G[s.ri]||[])[cur.c]||{}).clues||[])[cur.r];
    h+=`<div class="hostans">Nur für dich: ${s.modq&&curMod?`${MODS[curMod].i} ${MODS[curMod].n}`:esc(ca?ca.a:'')}</div>`;
    const mm=null,sj=s.sec?`<button class="ok" id="jy">Richtig (+${s.sec.stake})</button><button class="bad" id="jn2">Falsch (−${s.sec.stake})</button>`:`<button class="ok" id="jy" ${who?'':'disabled'}>Richtig${mm?` (+${Math.round(cur.v*mm.w)+mm.b})`:''}</button><button class="bad" id="jn2" ${who?'':'disabled'}>Falsch${mm?` (−${Math.round(cur.v*mm.l)})`:''}</button>`;
-   h+=`<div class="hrow">${s.modq?'':sj}${!s.sec&&!s.bz&&!s.cd?`<button class="gold" id="rl">Buzzer freigeben</button>`:''}${s.modq?'':`<button class="gold" id="rv" ${s.ans!=null?'disabled':''}>Antwort zeigen</button>`}<button class="alt adbtn" style="color:#fff">± Punkte</button><button class="alt" id="sk" style="color:#fff">Beenden</button></div>`;
+   h+=`${!s.sec&&!s.bz&&!s.cd?`<div class="cdrow"><button class="${useCd?'ok':'alt'} cdbtn">⏱ 3s-Countdown: ${useCd?'AN':'AUS'}</button></div>`:''}<div class="hrow">${s.modq?'':sj}${!s.sec&&!s.bz&&!s.cd?`<button class="gold" id="rl">${useCd?'Buzzer (3s)':'Buzzer sofort'}</button>`:''}${s.modq?'':`<button class="gold" id="rv" ${s.ans!=null?'disabled':''}>Antwort zeigen</button>`}<button class="alt adbtn" style="color:#fff">± Punkte</button><button class="alt" id="sk" style="color:#fff">Beenden</button></div>`;
   }else if(!tvm){
    if(s.sec)h+=`<p>${s.sec.to===name?'Nur du darfst diese Frage beantworten!':`Nur ${esc(s.sec.to)} darf antworten.`}</p>`;
    else{
@@ -564,8 +576,15 @@ function startClue(c,r,sec){
  push();
 }
 function release(){
- if(!S||S.phase!=='clue'||S.sec||S.bz)return;
- S.cd=0;S.bz=1;clearTimeout(bzT);push();
+ if(!S||S.phase!=='clue'||S.sec||S.bz||S.cd)return;
+ clearTimeout(bzT);
+ if(useCd){
+  S.cd=1;S.rl=Date.now();const id=S.cid;
+  bzT=setTimeout(()=>{if(S&&S.phase==='clue'&&S.cid===id){S.cd=0;S.bz=1;push()}},3000);
+ }else{
+  S.cd=0;S.bz=1;
+ }
+ push();
 }
 function loadRound(i){S.ri=i;S.mult=i+1;S.cats=G[i].map(c=>(c.n.trim()||'?').slice(0,30));S.used=G[i].map(c=>c.clues.map(q=>has(q)?0:1));const L=[];S.used.forEach((col,c)=>col.forEach((u,r)=>{if(!u)L.push(c+'.'+r)}));for(let k=L.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[L[k],L[j]]=[L[j],L[k]]}SQ=new Set(L.slice(0,3));MD=new Map();const ids=Object.keys(MODS).sort(()=>Math.random()-.5);L.slice(3,5).forEach((k,i)=>MD.set(k,ids[i]))}
 function reveal(){const c=S.clue;S.ans=(G[S.ri][c.c].clues[c.r].a||'').slice(0,300);if(curAImg)conns.forEach(x=>{try{(x.pn||x.tv)&&x.send({t:'aimg',cid:S.cid,d:curAImg})}catch(e){}});push()}
